@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#121916" />
+  <title>THE GIFT PLAN｜玩家終端 (RULEBOOK V8.0)</title>
+  <!-- Google Fonts: Cormorant Garamond, Noto Serif TC, Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       THE GIFT PLAN｜玩家終端 DESIGN SYSTEM (V10.2 / RULEBOOK V8.0)
+       ========================================================================== */
+    :root {
+      --ink: #121916;
+      --ink-deep: #0b100e;
+      --ink-card: #18211d;
+      --green: #243E32;
+      --green-light: #355c4a;
+      --red: #791F2B;
+      --red-light: #a62d3d;
+      --gold: #BCA16C;
+      --gold-bright: #E8CC90;
+      --gold-dim: rgba(188, 161, 108, 0.38);
+      --paper: #E3DED2;
+      --cream: #F6F2E8;
+      --muted: #9ea59a;
+      --line: rgba(188, 161, 108, 0.35);
+
+      --accent: var(--green);
+      --accent-glow: rgba(36, 62, 50, 0.45);
+      --accent-border: var(--gold);
+
+      --serif: "Noto Serif TC", "Songti TC", Georgia, serif;
+      --sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif;
+      --en: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+      --nav-h: calc(64px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Dynamic Phase Theming */
+    body[data-phase="prep"] {
+      --accent: #243E32;
+      --accent-glow: rgba(36, 62, 50, 0.45);
+      --accent-border: #BCA16C;
+    }
+    body[data-phase="heaven"] {
+      --accent: #243E32;
+      --accent-glow: rgba(46, 112, 82, 0.45);
+      --accent-border: #55a67e;
+    }
+    body[data-phase="hell"] {
+      --accent: #791F2B;
+      --accent-glow: rgba(121, 31, 43, 0.55);
+      --accent-border: #c94c5b;
+    }
+    body[data-phase="final"],
+    body[data-phase="complete"] {
+      --accent: #8c6f36;
+      --accent-glow: rgba(188, 161, 108, 0.35);
+      --accent-border: #E8CC90;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(188, 161, 108, 0.18); }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #070a08;
+      color: var(--cream);
+      font-family: var(--sans);
+      line-height: 1.6;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    /* Centered Mobile Shell on Desktop */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background:
+        radial-gradient(ellipse 90% 45% at 50% 0%, var(--accent-glow), transparent 70%),
+        var(--ink);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid rgba(188, 161, 108, 0.18);
+      border-right: 1px solid rgba(188, 161, 108, 0.18);
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.85);
+      transition: background 0.5s ease;
+    }
+
+    /* Typography & Inputs (16px+ to prevent iOS Safari zoom) */
+    h1, h2, h3, h4 { font-family: var(--serif); margin: 0; font-weight: 700; letter-spacing: 0.03em; }
+    .en { font-family: var(--en); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
+    .num { font-family: var(--en); font-variant-numeric: tabular-nums; font-weight: 700; }
+    input, select, textarea {
+      font-family: var(--sans);
+      font-size: 16px;
+      color: var(--cream);
+      background: rgba(11, 16, 14, 0.85);
+      border: 1px solid var(--gold-dim);
+      border-radius: 8px;
+      padding: 11px 13px;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(188, 161, 108, 0.2);
+    }
+    button {
+      font-family: var(--sans);
+      cursor: pointer;
+      border: 1px solid var(--gold-dim);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--cream);
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      min-height: 44px;
+      transition: transform 0.12s, background 0.2s, border-color 0.2s, opacity 0.2s;
+      touch-action: manipulation;
+    }
+    button:active:not(:disabled) { transform: scale(0.97); }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-gold {
+      background: linear-gradient(135deg, #d8bc82, #a8874a);
+      color: #121916;
+      border: 1px solid #f0d79f;
+      box-shadow: 0 4px 16px rgba(188, 161, 108, 0.25);
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, #2d5241, #1e362b);
+      color: var(--cream);
+      border: 1px solid #5aa37e;
+    }
+    .btn-burgundy {
+      background: linear-gradient(135deg, #962635, #691924);
+      color: var(--cream);
+      border: 1px solid #d45566;
+    }
+    .btn-parchment {
+      background: var(--cream);
+      color: var(--ink);
+      border: 1px solid var(--gold);
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--gold-dim);
+      color: var(--gold-bright);
+    }
+    .w-full { width: 100%; }
+
+    /* Cards & Panels */
+    .card-panel {
+      background: linear-gradient(180deg, rgba(24, 33, 29, 0.92), rgba(15, 21, 18, 0.96));
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+    .card-panel.parchment {
+      background: var(--cream);
+      color: var(--ink);
+      border: 1px solid var(--gold);
+    }
+    .card-panel.highlight {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 1px var(--accent-border), 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--en);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .eyebrow::before { content: "◆"; font-size: 9px; color: var(--gold); }
+    .muted { color: var(--muted); font-size: 13px; }
+    .divider { height: 1px; background: var(--line); margin: 14px 0; }
+
+    /* ==========================================================================
+       LOGIN SCREEN
+       ========================================================================== */
+    .login-view {
+      padding: 24px 18px 40px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .login-brand {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .login-brand h1 {
+      font-family: var(--en);
+      font-size: 34px;
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, #f6e6c2, #c9a763);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.1;
+    }
+    .login-brand p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--gold);
+      letter-spacing: 0.14em;
+    }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .mode-btn {
+      padding: 10px 8px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      border-radius: 10px;
+    }
+    .mode-btn.active {
+      background: rgba(188, 161, 108, 0.18);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+    .mode-btn small { font-size: 11px; font-weight: 400; opacity: 0.8; }
+
+    .seat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 8px 0 14px;
+    }
+    .seat-btn {
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: rgba(11, 16, 14, 0.7);
+      border: 1px solid rgba(188, 161, 108, 0.25);
+      border-radius: 10px;
+      min-height: 76px;
+    }
+    .seat-btn.selected {
+      background: rgba(36, 62, 50, 0.65);
+      border: 2px solid var(--gold-bright);
+      box-shadow: 0 0 12px rgba(188, 161, 108, 0.3);
+    }
+    .seat-btn svg { width: 42px; height: 42px; display: block; }
+    .seat-btn span { font-family: var(--en); font-size: 12px; color: var(--gold-bright); }
+    .field-row { margin-bottom: 12px; }
+    .field-row label { display: block; font-size: 13px; color: var(--gold-bright); margin-bottom: 5px; font-weight: 500; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* ==========================================================================
+       PERSISTENT TOP HUD
+       ========================================================================== */
+    .hud {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(14, 20, 17, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--accent-border);
+      padding: 10px 14px 8px;
+      transition: border-color 0.4s;
+    }
+    .hud-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hud-player {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .hud-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 1.5px solid var(--gold);
+      padding: 3px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+    .hud-avatar svg { width: 100%; height: 100%; }
+    .hud-meta { min-width: 0; }
+    .hud-name-row { display: flex; align-items: center; gap: 6px; }
+    .seat-tag {
+      font-family: var(--en);
+      font-size: 11px;
+      background: var(--green);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .hud-name {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stage-pill {
+      font-size: 11px;
+      color: var(--gold-bright);
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+    .wallet-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      min-height: 38px;
+      border-radius: 99px;
+      background: rgba(188, 161, 108, 0.14);
+      border: 1px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .wallet-btn svg { width: 20px; height: 20px; }
+    .wallet-btn strong { font-family: var(--en); font-size: 20px; color: var(--gold-bright); line-height: 1; }
+    .hud-gifts {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(188, 161, 108, 0.18);
+    }
+    .gift-chip {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .gift-chip svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .gift-chip.heaven { border-color: rgba(85, 166, 126, 0.4); }
+    .gift-chip.hell { border-color: rgba(201, 76, 91, 0.45); }
+    .gift-chip span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ==========================================================================
+       MAIN CONTENT AREA
+       ========================================================================== */
+    .main-area {
+      flex: 1;
+      padding: 14px 14px calc(var(--nav-h) + 22px);
+    }
+    .tab-view[hidden] { display: none !important; }
+
+    /* Countdown Banner */
+    .timer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(11, 16, 14, 0.8);
+      border: 1px solid var(--gold-dim);
+      margin-bottom: 12px;
+    }
+    .timer-digits {
+      font-family: var(--en);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+    .timer-digits.urgent { color: #ff6b7a; }
+
+    /* A / B Choice Boxes */
+    .ab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    .ab-btn {
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      border-radius: 12px;
+      background: rgba(11, 16, 14, 0.75);
+      border: 1.5px solid var(--gold-dim);
+    }
+    .ab-btn.selected {
+      background: rgba(36, 62, 50, 0.65);
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 18px rgba(188, 161, 108, 0.28);
+    }
+    .ab-letter {
+      font-family: var(--en);
+      font-size: 34px;
+      line-height: 1;
+      color: var(--gold-bright);
+    }
+
+    /* Wax Seal Animation */
+    .wax-seal-box {
+      text-align: center;
+      padding: 20px 12px;
+    }
+    .wax-seal {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #a82b3b, #691420 70%, #420a12);
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 20px rgba(121, 31, 43, 0.6), inset 0 0 12px rgba(0, 0, 0, 0.4);
+      animation: sealStamp 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+    @keyframes sealStamp {
+      0% { transform: scale(1.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Number Cards (1-11) */
+    .hand-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .num-card {
+      aspect-ratio: 63 / 88;
+      border-radius: 8px;
+      background: var(--cream);
+      color: var(--ink);
+      border: 2px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--en);
+      font-size: 32px;
+      font-weight: 700;
+      position: relative;
+      padding: 0;
+      box-shadow: inset 0 0 0 3px var(--cream), inset 0 0 0 4px rgba(188, 161, 108, 0.55), 0 4px 10px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .num-card.selected {
+      transform: translateY(-6px);
+      border-color: #fff2cc;
+      box-shadow: 0 0 0 2px var(--gold-bright), 0 10px 20px rgba(188, 161, 108, 0.4);
+    }
+    .num-card.used {
+      background: #141c18;
+      color: rgba(188, 161, 108, 0.35);
+      border-color: rgba(188, 161, 108, 0.25);
+      box-shadow: none;
+    }
+    .num-card.back {
+      background: var(--ink);
+      color: var(--gold);
+      border-color: var(--gold);
+      box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 5px rgba(188, 161, 108, 0.45);
+    }
+    .num-card.locked-small {
+      background: var(--green);
+      color: var(--gold-bright);
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 18px rgba(188, 161, 108, 0.4);
+    }
+
+    /* Blind Bid Stepper */
+    .bid-display {
+      text-align: center;
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(11, 16, 14, 0.85);
+      border: 1px solid var(--gold);
+      margin: 12px 0;
+    }
+    .bid-display strong {
+      font-family: var(--en);
+      font-size: 52px;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .stepper-row button { width: 52px; font-size: 22px; padding: 0; }
+    .stepper-row input[type="range"] { padding: 0; accent-color: var(--gold); background: transparent; border: none; }
+
+    /* Fate Duel Poker Card */
+    .poker-stage {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 16px 0;
+      perspective: 900px;
+    }
+    .poker-card {
+      width: 112px;
+      height: 158px;
+      border-radius: 10px;
+      background: var(--cream);
+      border: 2px solid var(--gold);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      animation: cardFlip 0.45s ease-out;
+    }
+    .poker-card.red { color: #9c1c2b; }
+    .poker-card.back {
+      background: var(--ink);
+      color: var(--gold);
+      border-color: var(--gold-bright);
+    }
+    .poker-rank { font-family: var(--en); font-size: 40px; font-weight: 700; line-height: 1; }
+    .poker-suit { font-size: 38px; line-height: 1.1; }
+    @keyframes cardFlip {
+      0% { transform: rotateY(90deg) scale(0.92); opacity: 0.3; }
+      100% { transform: rotateY(0) scale(1); opacity: 1; }
+    }
+
+    /* Target Selection List (Firewall & Sniper) */
+    .target-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+    .target-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(11, 16, 14, 0.78);
+      border: 1.5px solid var(--gold-dim);
+      text-align: left;
+      width: 100%;
+    }
+    .target-item.legal {
+      border-color: var(--gold-bright);
+      background: rgba(36, 62, 50, 0.45);
+    }
+    .target-item.firewall-wall {
+      border-left: 4px solid var(--gold-bright);
+    }
+    .target-item.illegal {
+      opacity: 0.48;
+      border-style: dashed;
+      border-color: rgba(201, 76, 91, 0.5);
+      background: rgba(121, 31, 43, 0.16);
+    }
+    .target-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .target-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 1px solid var(--gold);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .target-avatar svg { width: 100%; height: 100%; }
+    .target-badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-legal { background: var(--green); color: var(--gold-bright); border: 1px solid var(--gold); }
+    .badge-wall { background: rgba(188, 161, 108, 0.22); color: var(--gold-bright); border: 1px solid var(--gold); }
+    .badge-ban { background: rgba(121, 31, 43, 0.6); color: #ffb8c0; border: 1px solid #c94c5b; }
+
+    /* Voting Buttons */
+    .vote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+    .vote-card-btn {
+      padding: 22px 10px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .vote-card-btn.yes {
+      background: #101613;
+      border: 2px solid var(--gold-bright);
+      color: var(--gold-bright);
+    }
+    .vote-card-btn.no {
+      background: var(--cream);
+      border: 2px solid var(--gold);
+      color: var(--ink);
+    }
+    .vote-card-btn strong { font-family: var(--en); font-size: 30px; line-height: 1; }
+    .vote-card-btn span { font-size: 12px; font-weight: 500; }
+
+    /* Bottom 4-Key Mobile Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 40;
+      background: rgba(12, 18, 15, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--gold-dim);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+      gap: 4px;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: #a9a497;
+      padding: 6px 4px;
+      min-height: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 500;
+      border-radius: 8px;
+    }
+    .nav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .nav-btn.active {
+      background: rgba(188, 161, 108, 0.16);
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    /* Floating Demo Host Switcher */
+    .demo-fab {
+      position: fixed;
+      right: max(14px, calc(50% - 226px));
+      bottom: calc(var(--nav-h) + 14px);
+      z-index: 45;
+      border-radius: 99px;
+      padding: 9px 14px;
+      font-size: 12px;
+      background: linear-gradient(135deg, #243E32, #121916);
+      border: 1.5px solid var(--gold-bright);
+      color: var(--gold-bright);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .demo-drawer {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(var(--nav-h) + 64px);
+      width: calc(min(480px, 100%) - 24px);
+      max-height: 62dvh;
+      overflow-y: auto;
+      z-index: 46;
+      background: rgba(14, 20, 17, 0.98);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.85);
+    }
+    .demo-drawer[hidden] { display: none !important; }
+    .demo-stage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .demo-stage-grid button {
+      font-size: 12px;
+      padding: 8px 6px;
+      min-height: 40px;
+      text-align: left;
+    }
+    .demo-stage-grid button.active {
+      background: var(--gold);
+      color: var(--ink);
+      border-color: var(--gold-bright);
+    }
+
+    /* Modals & Toasts (Zero alert/confirm!) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(5, 8, 7, 0.82);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop[hidden] { display: none !important; }
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      max-height: 85dvh;
+      overflow-y: auto;
+      background: var(--ink-card);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    }
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      background: #121916;
+      color: var(--gold-bright);
+      border: 1.5px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
+      max-width: 90vw;
+      text-align: center;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .toast[hidden] { display: none !important; }
+
+    /* Rule Metric Chips */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .metric-box {
+      background: rgba(11, 16, 14, 0.75);
+      border: 1px solid var(--gold-dim);
+      border-radius: 8px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .metric-box strong { display: block; font-family: var(--en); font-size: 24px; color: var(--gold-bright); line-height: 1.1; }
+    .metric-box span { font-size: 11px; color: var(--muted); }
+
+    .callout {
+      border-left: 3px solid var(--gold);
+      background: rgba(188, 161, 108, 0.12);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      margin: 10px 0;
+    }
+    .callout.danger {
+      border-left-color: #d94c5c;
+      background: rgba(121, 31, 43, 0.28);
+      color: #ffd5da;
+    }
+    .callout.success {
+      border-left-color: #4db884;
+      background: rgba(36, 62, 50, 0.5);
+      color: #d7f7e6;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(188, 161, 108, 0.15);
+      font-size: 13px;
+    }
+    .check-row:last-child { border-bottom: none; }
+    .check-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+  
+[hidden]{display:none!important}
+</style>
+</head>
+<body data-phase="prep">
+  <div class="app-shell">
+    <!-- ======================================================================
+         SCREEN 1: LOGIN / ROOM ENTRY
+         ====================================================================== -->
+    <section id="loginView" class="login-view">
+      <div class="login-brand">
+        <span class="eyebrow">RULEBOOK V8.0 · PLAYER TERMINAL</span>
+        <h1>THE GIFT PLAN</h1>
+        <p>雙面吹牛王 · 玩家手機終端</p>
+      </div>
+
+      <div class="card-panel">
+        <div class="field-row">
+          <label>連線模式</label>
+          <div class="mode-switch">
+            <button type="button" class="mode-btn active" id="modeDemoBtn" data-mode="demo">
+              <span>單機模擬體驗</span>
+              <small>免設定・附模擬主持人</small>
+            </button>
+            <button type="button" class="mode-btn" id="modeLiveBtn" data-mode="live">
+              <span>Firebase 即時連線</span>
+              <small>11 支手機同步對戰</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-row">
+            <label for="roomCodeInput">房間代碼（4–6 位）</label>
+            <input id="roomCodeInput" type="text" inputmode="numeric" maxlength="6" value="1225" placeholder="例如：1225" />
+          </div>
+          <div class="field-row">
+            <label for="pinInput">個人 4 碼 PIN（防冒充）</label>
+            <input id="pinInput" type="password" inputmode="numeric" maxlength="4" value="" placeholder="主持人提供的 6 碼" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <label for="playerNameInput">你的名字／暱稱</label>
+          <input id="playerNameInput" type="text" maxlength="16" value="志豪" placeholder="請輸入名稱" />
+        </div>
+
+        <div class="field-row">
+          <label>選擇你的固定座位（01～11）</label>
+          <div id="seatGrid" class="seat-grid"></div>
+        </div>
+
+        <div id="liveConfigHint" class="callout" hidden>
+          尚未設定 Firebase 連線參數？請先點下方「設定 Firebase 金鑰」，或先用「單機模擬體驗」試玩。
+          <button type="button" class="btn-ghost w-full" style="margin-top:8px;min-height:38px;padding:6px;" id="openFbFromLogin">⚙ 設定 Firebase Realtime Database</button>
+        </div>
+
+        <button type="button" class="btn-gold w-full" id="enterBtn" style="margin-top:6px;">
+          進入玩家終端 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 2: LOGGED-IN PLAYER APP
+         ====================================================================== -->
+    <div id="appView" hidden>
+      <!-- Persistent Top HUD -->
+      <header class="hud">
+        <div class="hud-top">
+          <div class="hud-player">
+            <div class="hud-avatar" id="hudAvatar"></div>
+            <div class="hud-meta">
+              <div class="hud-name-row">
+                <span class="seat-tag" id="hudSeat">P01</span>
+                <span class="hud-name" id="hudName">玩家</span>
+              </div>
+              <div class="stage-pill" id="hudStage">MATCH 01 · 第 1 輪</div>
+            </div>
+          </div>
+          <button type="button" class="wallet-btn" id="openWalletBtn" aria-label="查看代幣明細">
+            <span id="hudCoinIcon"></span>
+            <strong id="hudTokens">0</strong>
+          </button>
+        </div>
+        <div class="hud-gifts">
+          <div class="gift-chip heaven">
+            <span id="hudHeavenIcon"></span>
+            <span id="hudHeavenText">天堂：尚無好禮</span>
+          </div>
+          <div class="gift-chip hell">
+            <span id="hudHellIcon"></span>
+            <span id="hudHellText">地獄：尚無壞禮</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Tab Views -->
+      <main class="main-area">
+        <!-- TAB 1: LIVE ARENA -->
+        <section id="tab-arena" class="tab-view"></section>
+
+        <!-- TAB 2: MY VAULT & DECK -->
+        <section id="tab-vault" class="tab-view" hidden></section>
+
+        <!-- TAB 3: V8.0 QUICK RULES -->
+        <section id="tab-rules" class="tab-view" hidden>
+          <div class="card-panel">
+            <span class="eyebrow">RULEBOOK V8.0 · STRATEGIC BALANCE</span>
+            <h3>核心數值速查</h3>
+            <div class="metric-grid">
+              <div class="metric-box"><strong>+1</strong><span>猜對即得代幣</span></div>
+              <div class="metric-box"><strong>+6</strong><span>地獄戰補助</span></div>
+              <div class="metric-box"><strong>−5</strong><span>追加狙擊耗幣</span></div>
+            </div>
+            <div class="callout">
+              <strong>代幣公庫公式：</strong>T = n(n + 5)。11 人局理論最高 176 枚，猜對好禮不論是否得標皆獲 1 枚（全員猜錯則不發）。
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <span class="eyebrow">RULE 13 · FATE DUEL</span>
+            <h3>平手暗標與命運決鬥</h3>
+            <p class="muted" style="margin:6px 0;">最高數字牌平手者進行代幣暗標，<strong>不論輸贏，押出代幣全數繳回公庫</strong>。若最高暗標仍同額，抽 52 張撲克牌（無鬼牌）決勝：</p>
+            <div class="callout" style="text-align:center;font-size:16px;font-weight:700;color:var(--gold-bright);">
+              ♠ ＞ ♥ ＞ ♦ ＞ ♣ （A 最小・K 最大）
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <span class="eyebrow">RULE 17 & 18 · ELASTIC FIREWALL</span>
+            <h3>彈性防火牆與防自拿</h3>
+            <p class="muted" style="margin:6px 0;">往後順位看，第一位無禮者為防火牆：</p>
+            <ul style="margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--paper);">
+              <li>可傳給<strong>自己後順位的任意無禮者</strong>（收到即結束連鎖）。</li>
+              <li>可傳給<strong>第一位無禮者之前、已持有壞禮者</strong>（繼續連鎖）。</li>
+              <li><strong>禁止越過第一位無禮者</strong>傳給其他已持有壞禮者。</li>
+              <li>原則上不可傳給禮物原主人，除非沒有其他合法對象。</li>
+            </ul>
+          </div>
+
+          <div class="card-panel">
+            <span class="eyebrow">RULE 21–27 · FINAL SNIPER</span>
+            <h3>終局決戰牌與連續追加狙擊</h3>
+            <ul style="margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--paper);">
+              <li>剩兩張手牌者，<strong>必選點數較小那張</strong>為決戰牌。</li>
+              <li><strong>首次狙擊免費</strong>；點數大於對方才成功（平手算失敗）。</li>
+              <li>失敗後可付 <strong>5 枚代幣</strong>追加狙擊尚未被狙擊的合法目標，成功立即停止。</li>
+              <li>不可狙擊：已被狙擊者、持有你壞禮者、最後一份壞禮原主人。</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- TAB 4: SYNC & SETTINGS -->
+        <section id="tab-sync" class="tab-view" hidden></section>
+      </main>
+
+      <!-- Floating Demo Host Switcher (Demo Mode Only) -->
+      <button type="button" class="demo-fab" id="demoFab" hidden>
+        <span>🎛 模擬主持人</span>
+      </button>
+      <div id="demoDrawer" class="demo-drawer" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="color:var(--gold-bright);font-family:var(--serif);">模擬主持人控台（點選切換階段）</strong>
+          <button type="button" id="closeDemoDrawer" style="min-height:32px;padding:4px 10px;font-size:12px;">關閉</button>
+        </div>
+        <div class="demo-stage-grid" id="demoStageGrid"></div>
+      </div>
+
+      <!-- Bottom 4-Key Navigation -->
+      <nav class="bottom-nav" aria-label="玩家終端導覽">
+        <button type="button" class="nav-btn active" data-tab="arena">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <span>戰局</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="vault">
+          <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 8l3 4-3 4-3-4z"/></svg>
+          <span>牌庫</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="rules">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>規則</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="sync">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>連線</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: TOKEN WALLET HISTORY
+       ======================================================================== -->
+  <div id="walletModal" class="modal-backdrop" hidden>
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="color:var(--gold-bright);">個人代幣明細</h3>
+        <button type="button" data-close-modal="walletModal" style="min-height:34px;padding:4px 12px;font-size:13px;">關閉</button>
+      </div>
+      <div id="walletHistoryList"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: FIREBASE RTDB CONFIG
+       ======================================================================== -->
+  <div id="fbModal" class="modal-backdrop" hidden>
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="color:var(--gold-bright);">Firebase RTDB 連線設定</h3>
+        <button type="button" data-close-modal="fbModal" style="min-height:34px;padding:4px 12px;font-size:13px;">關閉</button>
+      </div>
+      <p class="muted" style="margin:0 0 10px;">貼上 Firebase 專案的 <code>firebaseConfig</code> JSON，或逐欄填入並儲存至本機。</p>
+      <div class="field-row">
+        <label for="fbJsonPaste">快速貼上 JSON（選填）</label>
+        <textarea id="fbJsonPaste" rows="3" placeholder='{"apiKey":"...","databaseURL":"https://xxx.firebaseio.com","projectId":"...","appId":"..."}'></textarea>
+      </div>
+      <div class="field-row">
+        <label for="fbDbUrl">databaseURL *</label>
+        <input id="fbDbUrl" type="url" placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app" />
+      </div>
+      <div class="field-row">
+        <label for="fbApiKey">apiKey *</label>
+        <input id="fbApiKey" type="text" placeholder="AIzaSy..." />
+      </div>
+      <div class="grid-2">
+        <div class="field-row">
+          <label for="fbProjectId">projectId *</label>
+          <input id="fbProjectId" type="text" placeholder="the-gift-plan" />
+        </div>
+        <div class="field-row">
+          <label for="fbAppId">appId *</label>
+          <input id="fbAppId" type="text" placeholder="1:1234:web:abcd" />
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:8px;">
+        <button type="button" class="btn-ghost" id="fbClearBtn">清除設定</button>
+        <button type="button" class="btn-gold" id="fbSaveBtn">儲存設定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: CUSTOM CONFIRMATION (NO window.confirm)
+       ======================================================================== -->
+  <div id="confirmModal" class="modal-backdrop" hidden>
+    <div class="modal-box">
+      <h3 id="confirmTitle" style="color:var(--gold-bright);margin-bottom:8px;">確認操作</h3>
+      <p id="confirmBody" style="font-size:14px;color:var(--paper);margin:0 0 16px;"></p>
+      <div class="grid-2">
+        <button type="button" class="btn-ghost" id="confirmCancel">取消</button>
+        <button type="button" class="btn-gold" id="confirmOk">確定執行</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script>
+    'use strict';
+const CONFIG={apiKey:"AIzaSyCu-iBP6JhK0oWgvsnQX5cQh2_ioiFtCWY",authDomain:"the-gift-plan.firebaseapp.com",databaseURL:"https://the-gift-plan-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"the-gift-plan",storageBucket:"the-gift-plan.firebasestorage.app",messagingSenderId:"271852180555",appId:"1:271852180555:web:c4bb6850c0636000f369ce",measurementId:"G-21TEK9FN43"};
+const STAGES={prep:'賽前秘密封存',heaven_bet:'天堂戰・秘密下注',heaven_reveal:'天堂戰・揭曉',hell_play:'地獄戰・蓋牌出牌',hell_bid:'地獄戰・平手暗標',hell_duel:'地獄戰・撲克決鬥',hell_firewall:'地獄戰・防火牆傳禮',final_lock:'終局・決戰牌',final_vote:'終局・匿名提示',final_snipe:'終局・狙擊',complete:'公開驗證與開箱'};
+const SEATS=Array.from({length:11},(_,i)=>i+1), NAMES=['志豪','慕恩','廣榕','Eric','華','以賽','短腿','樓','傑洛米','MIKE','傑'];
+const arr=x=>Object.values(x||{}), remain=p=>SEATS.filter(n=>!arr(p?.usedCards).includes(n)), card=p=>Math.min(...remain(p));
+const key=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+const invite=()=>String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
+async function sdk(role){const base='https://www.gstatic.com/firebasejs/10.12.2/';const [a,d,u]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-database.js'),import(base+'firebase-auth.js')]);const f=a.initializeApp(CONFIG,'tgp-'+role);const auth=u.getAuth(f);if(role==='host')await u.setPersistence(auth,u.browserSessionPersistence);await auth.authStateReady();return {d,u,auth,db:d.getDatabase(f)};}
+function initialRoom(uid){const players={},ledger={},invites={};for(const s of SEATS){players[s]={name:NAMES[s-1],heavenGift:0,hellGift:0};ledger[s]={tokens:0};invites[s]=invite();}return {hostUid:uid,invites,ledger,public:{version:1,stage:'prep',phaseId:key(),round:1,presenterSeat:1,players,eligible:SEATS,notice:'等待玩家入座並封存答案',open:true,deadline:0},createdAt:Date.now()};}
+function legalPass(pub){const order=arr(pub.order),i=order.indexOf(pub.actor),down=i<0?[]:order.slice(i+1),wall=down.findIndex(s=>!pub.players[s].hellGift);const legal=down.filter((s,j)=>!pub.players[s].hellGift||wall<0||j<wall);const other=legal.filter(s=>s!==pub.passingGift);return other.length?other:legal;}
+function legalSnipe(pub){return SEATS.filter(s=>s!==pub.giftlessSeat&&s!==pub.lastGiftOwner&&pub.players[s].hellGift&&pub.players[s].hellGift!==pub.giftlessSeat&&!arr(pub.snipedSeats).includes(s));}
+
+
+    /* ========================================================================
+       1. FIREBASE DEFAULT CONFIG (可將你的設定直接貼在這裡，讓所有玩家免手動輸入)
+       ======================================================================== */
+    const DEFAULT_FIREBASE_CONFIG = CONFIG;
+
+    const FB_STORAGE_KEY = 'TGP_PLAYER_FB_CONFIG_V1';
+    const SESSION_KEY = 'TGP_PLAYER_SESSION_V1';
+
+    /* ========================================================================
+       2. INLINE SVG ASSETS (匹配 V10.2 網站素材庫)
+       ======================================================================== */
+    const PLAYER_HAIR = [
+      '<polygon points="128,32 174,80 150,71 119,98 82,80" fill="#191B19"/>',
+      '<polygon points="128,32 174,80 160,92 128,58 96,92 82,80" fill="#191B19"/>',
+      '<polygon points="82,80 73,59 85,38 106,40 128,24 151,39 172,36 183,59 174,80 153,68 128,82 103,68" fill="#191B19"/>',
+      '<polygon points="86,75 72,105 81,121 73,137 82,153 95,138 88,121 99,101" fill="#191B19"/><polygon points="170,75 184,105 175,121 183,137 174,153 161,138 168,121 157,101" fill="#191B19"/><polygon points="128,32 174,80 160,83 128,58 96,83 82,80" fill="#191B19"/>',
+      '<polygon points="87,68 67,134 105,134 128,87 151,134 189,134 169,68" fill="#191B19"/><polygon points="128,32 174,80 157,74 128,67 99,74 82,80" fill="#191B19"/>',
+      '<polygon points="159,58 184,86 195,152 150,142 146,90" fill="#191B19"/><polygon points="128,32 174,80 158,90 126,58 96,87 82,80" fill="#191B19"/>',
+      '<polygon points="82,76 90,47 115,28 148,32 171,54 174,76 198,78 198,87 82,87" fill="#191B19"/><rect x="145" y="50" width="15" height="7" fill="#BCA16C"/>',
+      '<polygon points="154,48 186,28 205,42 201,87 173,100 159,76" fill="#191B19"/><polygon points="128,32 174,80 155,70 128,53 101,70 82,80" fill="#191B19"/>',
+      '<circle cx="128" cy="28" r="22" fill="#191B19"/><polygon points="128,32 174,80 160,77 128,57 96,77 82,80" fill="#191B19"/>',
+      '<polygon points="84,67 64,158 102,145 116,88 140,88 154,145 192,158 172,67" fill="#191B19"/><polygon points="128,32 174,80 162,96 128,54 94,96 82,80" fill="#191B19"/>',
+      '<polygon points="128,32 174,80 150,72 128,57 106,72 82,80" fill="#191B19"/><rect x="94" y="77" width="27" height="21" rx="3" fill="none" stroke="#121916" stroke-width="5"/><rect x="135" y="77" width="27" height="21" rx="3" fill="none" stroke="#121916" stroke-width="5"/><path d="M121 86 H135" stroke="#121916" stroke-width="5"/>'
+    ];
+
+    function avatarSvg(seat) {
+      const idx = Math.max(0, Math.min(10, (seat || 1) - 1));
+      return `<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="128,32 174,80 128,128 82,80" fill="#DFC1A0"/>
+        ${PLAYER_HAIR[idx]}
+        <polygon points="49,139 207,139 128,237" fill="#243E32"/>
+        <polygon points="101,139 155,139 128,166" fill="#BCA16C"/>
+      </svg>`;
+    }
+
+    const COIN_SVG = `<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><circle cx="128" cy="128" r="96" fill="#BCA16C"/><circle cx="128" cy="128" r="78" fill="none" stroke="#6b542f" stroke-width="8"/><polygon points="128,66 146,110 190,128 146,146 128,190 110,146 66,128 110,110" fill="#6b542f"/></svg>`;
+    const GIFT_HEAVEN_SVG = `<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><path d="M128 75 C88 65 65 28 94 28 Q114 29 128 75 C168 65 191 28 162 28 Q142 29 128 75" fill="none" stroke="#BCA16C" stroke-width="10" stroke-linecap="round"/><rect x="46" y="76" width="164" height="144" fill="#243E32" stroke="#BCA16C" stroke-width="6"/><rect x="119" y="76" width="18" height="144" fill="#BCA16C"/><rect x="46" y="128" width="164" height="18" fill="#BCA16C"/></svg>`;
+    const GIFT_HELL_SVG = `<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><path d="M128 75 C88 65 65 28 94 28 Q114 29 128 75 C168 65 191 28 162 28 Q142 29 128 75" fill="none" stroke="#BCA16C" stroke-width="10" stroke-linecap="round"/><rect x="46" y="76" width="164" height="144" fill="#791F2B" stroke="#BCA16C" stroke-width="6"/><rect x="119" y="76" width="18" height="144" fill="#BCA16C"/><rect x="46" y="128" width="164" height="18" fill="#BCA16C"/></svg>`;
+
+    const DEFAULT_NAMES = ["志豪", "慕恩", "廣榕", "Eric", "華", "以賽", "短腿", "樓", "傑洛米", "MIKE", "傑"];
+    const pad = n => String(n).padStart(2, '0');
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const $ = id => document.getElementById(id);
+
+    /* ========================================================================
+       3. APP STATE & DEMO DATA
+       ======================================================================== */
+    let app = {
+      mode: 'live', // live is the default; demo remains available
+      roomCode: '1225',
+      seat: 1,
+      name: '志豪',
+      pin: '0000',
+      loggedIn: false,
+      activeTab: 'arena',
+      // Local UI selections
+      prepBox: 'A',
+      betBox: 'A',
+      selectedCard: null,
+      blindBidAmount: 0,
+      peekDiscard: false,
+      // Firebase runtime
+      fbConnected: false,
+      fbApp: null,
+      fbDb: null,
+      fbUnsub: null,
+      fbMod: null,
+      // Shared room state (mirrors /rooms/{roomCode} in Firebase)
+      room: null
+    };
+
+    function createDemoRoom(mySeat, myName) {
+      const players = {};
+      for (let i = 1; i <= 11; i++) {
+        players[i] = {
+          seat: i,
+          name: i === mySeat ? myName : DEFAULT_NAMES[i - 1],
+          tokens: i === mySeat ? 10 : 6,
+          heavenGift: i === mySeat ? 4 : (i === 4 ? 2 : 0),
+          hellGift: i === mySeat ? 7 : ([2, 4, 6, 8, 9, 10, 11].includes(i) ? ((i % 11) + 1) : 0),
+          secretSealed: i !== mySeat,
+          secretAnswer: { box: 'A', price: 1200 },
+          usedCards: [1, 3, 5, 8, 10, 11], // remaining: 2,4,6,7,9
+          history: [
+            { label: '天堂戰猜對獎勵（累計 4 輪）', delta: +4 },
+            { label: '地獄戰開局補助（第 10 條）', delta: +6 }
+          ]
+        };
+      }
+      // Ensure player's hell gift isn't their own
+      players[mySeat].hellGift = mySeat === 7 ? 3 : 7;
+
+      return {
+        stage: 'prep', // prep | heaven_bet | heaven_reveal | hell_play | hell_bid | hell_duel | hell_firewall | final_lock | final_vote | final_snipe | complete
+        round: 1,
+        presenterSeat: mySeat === 2 ? 3 : 2,
+        timerLeft: 60,
+        players,
+        heaven: {
+          bets: {},
+          revealed: false,
+          truthBox: 'A',
+          truthPrice: 1250,
+          winnerSeat: mySeat
+        },
+        hell: {
+          playedCards: {},
+          tiedSeats: [mySeat, mySeat === 2 ? 3 : 2],
+          blindBids: {},
+          duelDraw: null,
+          firewallOrder: [mySeat, 2, 3, 4, 5].filter((v, i, a) => a.indexOf(v) === i),
+          passingGiftOwner: 7, // X07
+          passedTo: null
+        },
+        final: {
+          giftlessSeat: mySeat,
+          lastGiftOwner: mySeat === 11 ? 10 : 11,
+          showdownCard: 7,
+          yesCount: 2,
+          myVote: null,
+          snipedSeats: [],
+          snipeSuccessSeat: null,
+          acceptedFate: false,
+          verified: false,
+          heavenOpened: false
+        }
+      };
+    }
+
+    const DEMO_STAGES = [
+      { id: 'prep', label: '0. 賽前秘密封存' },
+      { id: 'heaven_bet', label: '1A. 天堂下注中' },
+      { id: 'heaven_reveal', label: '1B. 天堂揭曉(+1幣)' },
+      { id: 'hell_play', label: '2A. 地獄選牌出牌' },
+      { id: 'hell_bid', label: '2B. 平手代幣暗標' },
+      { id: 'hell_duel', label: '2C. 撲克命運決鬥' },
+      { id: 'hell_firewall', label: '2D. 彈性防火牆傳禮' },
+      { id: 'final_lock', label: '3A. 終局決戰牌鎖定' },
+      { id: 'final_vote', label: '3B. 匿名提示投票' },
+      { id: 'final_snipe', label: '3C. 連續追加狙擊' },
+      { id: 'complete', label: '4. 公開驗證與開箱' }
+    ];
+
+    /* ========================================================================
+       4. UI UTILITIES (TOAST, CONFIRM MODAL, CLIPBOARD)
+       ======================================================================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 2800);
+    }
+
+    function askConfirm(title, body, onOk) {
+      $('confirmTitle').textContent = title;
+      $('confirmBody').textContent = body;
+      $('confirmModal').hidden = false;
+      const cleanup = () => { $('confirmModal').hidden = true; };
+      $('confirmCancel').onclick = cleanup;
+      $('confirmOk').onclick = () => { cleanup(); onOk(); };
+    }
+
+    function copyTextSafe(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製到剪貼簿');
+      } catch (e) {
+        showToast('複製失敗，請手動選取文字');
+      }
+      ta.remove();
+    }
+
+    /* ========================================================================
+       5. FIREBASE RTDB CONFIG & LIVE SYNC MODULE
+       ======================================================================== */
+    function getFirebaseConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(FB_STORAGE_KEY) || 'null');
+        if (saved && saved.databaseURL && saved.apiKey) return saved;
+      } catch (e) {}
+      if (DEFAULT_FIREBASE_CONFIG.databaseURL && DEFAULT_FIREBASE_CONFIG.apiKey) {
+        return DEFAULT_FIREBASE_CONFIG;
+      }
+      return null;
+    }
+
+    function openFbModal() {
+      const cfg = getFirebaseConfig() || {};
+      $('fbDbUrl').value = cfg.databaseURL || '';
+      $('fbApiKey').value = cfg.apiKey || '';
+      $('fbProjectId').value = cfg.projectId || '';
+      $('fbAppId').value = cfg.appId || '';
+      $('fbJsonPaste').value = '';
+      $('fbModal').hidden = false;
+    }
+
+    $('fbJsonPaste').addEventListener('input', () => {
+      const raw = $('fbJsonPaste').value.trim();
+      if (!raw) return;
+      try {
+        // Support pasting JS object literal or JSON
+        const jsonLike = raw.replace(/(['"])?([a-zA-Z0-9_]+)(['"])?\s*:/g, '"$2":').replace(/'/g, '"').replace(/,\s*}/g, '}');
+        const obj = JSON.parse(jsonLike);
+        if (obj.databaseURL) $('fbDbUrl').value = obj.databaseURL;
+        if (obj.apiKey) $('fbApiKey').value = obj.apiKey;
+        if (obj.projectId) $('fbProjectId').value = obj.projectId;
+        if (obj.appId) $('fbAppId').value = obj.appId;
+        showToast('已自動解析 Firebase 設定');
+      } catch (e) {}
+    });
+
+    $('fbSaveBtn').onclick = () => {
+      const cfg = {
+        databaseURL: $('fbDbUrl').value.trim(),
+        apiKey: $('fbApiKey').value.trim(),
+        projectId: $('fbProjectId').value.trim(),
+        appId: $('fbAppId').value.trim()
+      };
+      if (!cfg.databaseURL || !cfg.apiKey) {
+        showToast('請至少填寫 databaseURL 與 apiKey');
+        return;
+      }
+      localStorage.setItem(FB_STORAGE_KEY, JSON.stringify(cfg));
+      $('fbModal').hidden = true;
+      showToast('Firebase 設定已儲存');
+      updateLoginHints();
+      if (app.loggedIn && app.mode === 'live') connectFirebaseRoom();
+    };
+
+    $('fbClearBtn').onclick = () => {
+      localStorage.removeItem(FB_STORAGE_KEY);
+      $('fbDbUrl').value = $('fbApiKey').value = $('fbProjectId').value = $('fbAppId').value = '';
+      showToast('已清除本機 Firebase 設定');
+      updateLoginHints();
+    };
+
+    async function connectFirebaseRoom() {
+      const cfg = getFirebaseConfig();
+      if (!cfg) {
+        showToast('請先設定 Firebase 連線金鑰');
+        openFbModal();
+        return false;
+      }
+      try {
+        showToast('正在連線 Firebase RTDB...');
+        const [appMod, dbMod] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js')
+        ]);
+        app.fbMod = dbMod;
+        if (!app.fbApp) {
+          app.fbApp = appMod.initializeApp(cfg);
+          app.fbDb = dbMod.getDatabase(app.fbApp);
+        }
+        if (app.fbUnsub) app.fbUnsub();
+
+        const roomRef = dbMod.ref(app.fbDb, `rooms/${app.roomCode}`);
+        // Join seat atomically
+        const seatRef = dbMod.ref(app.fbDb, `rooms/${app.roomCode}/players/${app.seat}`);
+        await dbMod.update(seatRef, {
+          seat: app.seat,
+          name: app.name,
+          pin: app.pin,
+          online: true,
+          lastSeen: Date.now()
+        });
+
+        app.fbUnsub = dbMod.onValue(roomRef, (snap) => {
+          const val = snap.val();
+          if (val) {
+            // Merge with safe defaults so UI never crashes on partial DB nodes
+            const fallback = createDemoRoom(app.seat, app.name);
+            app.room = {
+              ...fallback,
+              ...val,
+              players: { ...fallback.players, ...(val.players || {}) },
+              heaven: { ...fallback.heaven, ...(val.heaven || {}) },
+              hell: { ...fallback.hell, ...(val.hell || {}) },
+              final: { ...fallback.final, ...(val.final || {}) }
+            };
+          } else {
+            // Initialize room if empty
+            app.room = createDemoRoom(app.seat, app.name);
+            dbMod.set(roomRef, app.room).catch(() => {});
+          }
+          app.fbConnected = true;
+          renderAll();
+        }, (err) => {
+          app.fbConnected = false;
+          showToast('Firebase 連線失敗：' + err.message);
+          renderSyncTab();
+        });
+        return true;
+      } catch (err) {
+        app.fbConnected = false;
+        showToast('無法載入 Firebase SDK：' + err.message);
+        return false;
+      }
+    }
+
+    async function writeRoomPath(subPath, data) {
+      if (app.mode === 'live' && app.fbDb && app.fbMod) {
+        const targetRef = app.fbMod.ref(app.fbDb, `rooms/${app.roomCode}/${subPath}`);
+        await app.fbMod.update(targetRef, data);
+      }
+    }
+
+    /* ========================================================================
+       6. LOGIN VIEW INITIALIZATION
+       ======================================================================== */
+    function renderSeatGrid() {
+      $('seatGrid').innerHTML = Array.from({ length: 11 }, (_, i) => {
+        const s = i + 1;
+        return `<button type="button" class="seat-btn ${app.seat === s ? 'selected' : ''}" data-seat="${s}">
+          ${avatarSvg(s)}
+          <span>P${pad(s)}</span>
+        </button>`;
+      }).join('');
+      document.querySelectorAll('[data-seat]').forEach(btn => {
+        btn.onclick = () => {
+          app.seat = +btn.dataset.seat;
+          $('playerNameInput').value = DEFAULT_NAMES[app.seat - 1];
+          renderSeatGrid();
+        };
+      });
+    }
+
+    function updateLoginHints() {
+      $('modeDemoBtn').classList.toggle('active', app.mode === 'demo');
+      $('modeLiveBtn').classList.toggle('active', app.mode === 'live');
+      $('liveConfigHint').hidden = true;
+      $('pinInput').maxLength = app.mode === 'live' ? 6 : 4;
+      $('pinInput').placeholder = app.mode === 'live' ? '主持人提供的 6 碼' : '0000';
+      document.querySelector('label[for=pinInput]').textContent = app.mode === 'live' ? '個人 6 碼入座碼' : '模擬 PIN（0000）';
+      if(app.mode==='demo' && !$('pinInput').value) $('pinInput').value='0000';
+      if(app.mode==='live' && $('pinInput').value==='0000') $('pinInput').value='';
+    }
+
+    $('modeDemoBtn').onclick = () => { app.mode = 'demo'; updateLoginHints(); };
+    $('modeLiveBtn').onclick = () => { app.mode = 'live'; updateLoginHints(); };
+    $('openFbFromLogin').onclick = openFbModal;
+
+    $('enterBtn').onclick = async () => {
+      if (app.mode === 'live') return liveJoin();
+      const code = $('roomCodeInput').value.trim();
+      const name = $('playerNameInput').value.trim();
+      const pin = $('pinInput').value.trim();
+      if (!code || code.length < 4) { showToast('請輸入 房間代碼（4–6 位）'); return; }
+      if (!name) { showToast('請輸入你的名字或暱稱'); return; }
+      if (!pin || pin.length < 4) { showToast('請輸入 4 碼個人 PIN'); return; }
+
+      app.roomCode = code;
+      app.name = name;
+      app.pin = pin;
+      app.room = createDemoRoom(app.seat, app.name);
+
+      if (app.mode === 'live') {
+        const ok = await connectFirebaseRoom();
+        if (!ok) return;
+      }
+
+      app.loggedIn = true;
+      switchTab('arena');
+      $('loginView').hidden = true;
+      $('appView').hidden = false;
+      $('demoFab').hidden = app.mode !== 'demo';
+      renderAll();
+      showToast(app.mode === 'demo' ? '已進入單機模擬模式（可點右下角模擬主持人）' : `已連線至房間 ${app.roomCode}`);
+    };
+
+    /* ========================================================================
+       7. HUD & PHASE RENDERING
+       ======================================================================== */
+    function myPlayer() {
+      return app.room.players[app.seat];
+    }
+
+    function phaseGroup(stage) {
+      if (stage === 'prep') return 'prep';
+      if (stage.startsWith('heaven')) return 'heaven';
+      if (stage.startsWith('hell')) return 'hell';
+      if (stage.startsWith('final')) return 'final';
+      return 'complete';
+    }
+
+    function stageTitle(stage, round) {
+      const map = {
+        prep: '賽前準備 · 封存秘密答案',
+        heaven_bet: `MATCH 01 天堂戰 · 第 ${round} 輪下注`,
+        heaven_reveal: `MATCH 01 天堂戰 · 第 ${round} 輪揭曉`,
+        hell_play: `MATCH 02 地獄戰 · 第 ${round} 輪出牌`,
+        hell_bid: `MATCH 02 地獄戰 · 平手代幣暗標`,
+        hell_duel: `MATCH 02 地獄戰 · 撲克命運決鬥`,
+        hell_firewall: `MATCH 02 地獄戰 · 彈性防火牆傳禮`,
+        final_lock: 'FINAL MATCH · 決戰牌鎖定',
+        final_vote: 'FINAL MATCH · 匿名提示投票',
+        final_snipe: 'FINAL MATCH · 無禮者抉擇與狙擊',
+        complete: 'GAME COMPLETE · 公開驗證與開箱'
+      };
+      return map[stage] || stage;
+    }
+
+    function renderHUD() {
+      const me = myPlayer();
+      document.body.dataset.phase = phaseGroup(app.room.stage);
+      $('hudAvatar').innerHTML = avatarSvg(app.seat);
+      $('hudSeat').textContent = 'P' + pad(app.seat);
+      $('hudName').textContent = me.name;
+      $('hudStage').textContent = stageTitle(app.room.stage, app.room.round);
+      $('hudCoinIcon').innerHTML = COIN_SVG;
+      $('hudTokens').textContent = me.tokens;
+      $('hudHeavenIcon').innerHTML = GIFT_HEAVEN_SVG;
+      $('hudHellIcon').innerHTML = GIFT_HELL_SVG;
+      $('hudHeavenText').textContent = me.heavenGift ? `天堂：H${pad(me.heavenGift)}（未拆）` : '天堂：尚無好禮';
+      $('hudHellText').textContent = me.hellGift ? `地獄：X${pad(me.hellGift)}（已開）` : '地獄：尚無壞禮';
+    }
+
+    /* ========================================================================
+       8. TAB 1: LIVE ARENA (ALL 11 SUB-STATES)
+       ======================================================================== */
+    function renderArena() {
+      const st = app.room.stage;
+      const me = myPlayer();
+      const box = $('tab-arena');
+
+      // --- 0. PREP: SEAL SECRET ANSWER ---
+      if (st === 'prep') {
+        if (me.secretSealed) {
+          box.innerHTML = `
+            <div class="card-panel highlight wax-seal-box">
+              <div class="wax-seal">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E8CC90" stroke-width="2"><polygon points="12,2 22,12 12,22 2,12"/></svg>
+              </div>
+              <span class="eyebrow">SEALED & LOCKED</span>
+              <h3>秘密答案已火漆封存</h3>
+              <p class="muted" style="margin:8px 0 14px;">你的答案已加密鎖定，在輪到你上台且全員下注前，包含主持人在內無人可偷看。</p>
+              <div class="callout" style="text-align:left;">
+                <div><strong>天堂好禮：</strong>盲盒 ${esc(me.secretAnswer.box)}</div>
+                <div><strong>實際購買價格：</strong>NT$ ${Number(me.secretAnswer.price).toLocaleString()}（不含運費）</div>
+              </div>
+            </div>`;
+          return;
+        }
+        box.innerHTML = `
+          <div class="card-panel highlight">
+            <span class="eyebrow">PHASE 00 · SECRET VAULT</span>
+            <h3>賽前封存你的秘密答案</h3>
+            <p class="muted" style="margin:6px 0 12px;">請確認兩份禮物已貼好 A / B 貼紙且不透明包裝，填寫後一經封存不得修改。</p>
+            <label style="font-size:13px;color:var(--gold-bright);font-weight:700;">哪一盒是你的「天堂好禮」？</label>
+            <div class="ab-grid">
+              <button type="button" class="ab-btn ${app.prepBox === 'A' ? 'selected' : ''}" data-prep-box="A">
+                <span class="ab-letter">A</span><span>盲盒 A</span>
+              </button>
+              <button type="button" class="ab-btn ${app.prepBox === 'B' ? 'selected' : ''}" data-prep-box="B">
+                <span class="ab-letter">B</span><span>盲盒 B</span>
+              </button>
+            </div>
+            <div class="field-row">
+              <label for="prepPrice">天堂好禮實際購買價格（NT$，不含運費）</label>
+              <input id="prepPrice" type="number" inputmode="numeric" min="0" step="10" value="${me.secretAnswer.price || 1200}" />
+            </div>
+            <button type="button" class="btn-burgundy w-full" id="sealAnswerBtn">🔴 蓋上火漆・封存秘密答案</button>
+          </div>`;
+        document.querySelectorAll('[data-prep-box]').forEach(b => {
+          b.onclick = () => { app.prepBox = b.dataset.prepBox; renderArena(); };
+        });
+        $('sealAnswerBtn').onclick = () => {
+          const price = Number($('prepPrice').value);
+          if (!price || price < 0) { showToast('請輸入有效價格'); return; }
+          askConfirm('封存秘密答案', `確認「盲盒 ${app.prepBox}」為天堂好禮，實際價格 NT$ ${price.toLocaleString()}？封存後將鎖定不可修改。`, async () => {
+            me.secretAnswer = { box: app.prepBox, price };
+            me.secretSealed = true;
+            await writeRoomPath(`players/${app.seat}`, { secretSealed: true, secretAnswer: me.secretAnswer });
+            renderArena();
+            showToast('秘密答案已火漆封存');
+          });
+        };
+        return;
+      }
+
+      // --- 1A. HEAVEN BET ---
+      if (st === 'heaven_bet') {
+        const presenter = app.room.players[app.room.presenterSeat];
+        const myBet = app.room.heaven.bets[app.seat];
+        if (app.room.presenterSeat === app.seat) {
+          box.innerHTML = `
+            <div class="card-panel highlight" style="text-align:center;">
+              <span class="eyebrow">YOU ARE PRESENTING</span>
+              <h3>本輪由你上台雙面吹牛！</h3>
+              <p class="muted" style="margin:8px 0;">你有 60 秒時間把兩份禮物都吹成令人心動的好禮，可回答台下 1 題是非題，不可拆封。</p>
+              <div class="timer-bar" style="justify-content:center;"><span class="timer-digits">01:00</span></div>
+            </div>`;
+          return;
+        }
+        box.innerHTML = `
+          <div class="timer-bar">
+            <div><div class="eyebrow" style="margin:0;">PRESENTER</div><strong>P${pad(presenter.seat)} ${esc(presenter.name)}</strong></div>
+            <div class="timer-digits">00:${pad(app.room.timerLeft)}</div>
+          </div>
+          <div class="card-panel highlight">
+            <span class="eyebrow">MATCH 01 · SECRET BET</span>
+            <h3>天堂猜心秘密下注</h3>
+            ${myBet ? `
+              <div class="callout success">
+                <strong>✓ 已鎖定本輪下注</strong><br/>
+                你猜測：<strong>盲盒 ${myBet.box}</strong> · 預估價格 <strong>NT$ ${Number(myBet.price).toLocaleString()}</strong>
+              </div>
+              <p class="muted" style="text-align:center;">等待主持人同步揭曉答案與真實價格…</p>
+            ` : `
+              <div class="ab-grid">
+                <button type="button" class="ab-btn ${app.betBox === 'A' ? 'selected' : ''}" data-bet-box="A">
+                  <span class="ab-letter">A</span><span>猜盲盒 A</span>
+                </button>
+                <button type="button" class="ab-btn ${app.betBox === 'B' ? 'selected' : ''}" data-bet-box="B">
+                  <span class="ab-letter">B</span><span>猜盲盒 B</span>
+                </button>
+              </div>
+              <div class="field-row">
+                <label for="betPrice">預估天堂好禮價格（NT$）</label>
+                <input id="betPrice" type="number" inputmode="numeric" min="0" step="50" value="1200" />
+              </div>
+              <button type="button" class="btn-emerald w-full" id="lockBetBtn">鎖定秘密下注</button>
+            `}
+          </div>`;
+        document.querySelectorAll('[data-bet-box]').forEach(b => {
+          b.onclick = () => { app.betBox = b.dataset.betBox; renderArena(); };
+        });
+        if ($('lockBetBtn')) {
+          $('lockBetBtn').onclick = async () => {
+            const price = Number($('betPrice').value);
+            if (!price || price < 0) { showToast('請輸入預估價格'); return; }
+            const bet = { box: app.betBox, price };
+            app.room.heaven.bets[app.seat] = bet;
+            await writeRoomPath(`heaven/bets/${app.seat}`, bet);
+            renderArena();
+            showToast('下注已鎖定');
+          };
+        }
+        return;
+      }
+
+      // --- 1B. HEAVEN REVEAL ---
+      if (st === 'heaven_reveal') {
+        const hv = app.room.heaven;
+        const myBet = hv.bets[app.seat] || { box: 'A', price: 1200 };
+        const guessedRight = myBet.box === hv.truthBox;
+        box.innerHTML = `
+          <div class="card-panel highlight" style="text-align:center;">
+            <span class="eyebrow">MATCH 01 · REVEAL</span>
+            <h3>正確答案：盲盒 ${hv.truthBox}</h3>
+            <div class="num" style="font-size:38px;color:var(--gold-bright);margin:6px 0;">NT$ ${hv.truthPrice.toLocaleString()}</div>
+            <div class="callout ${guessedRight ? 'success' : 'danger'}" style="text-align:left;">
+              ${guessedRight
+                ? `<strong>🎉 恭喜猜對好禮！獲得 +1 枚代幣</strong><br/>依 V8.0 第八條，所有猜對好禮者（不論是否得標）皆獲 1 枚代幣。`
+                : `<strong>本輪猜錯（0 枚代幣）</strong><br/>你猜測盲盒 ${myBet.box} · NT$ ${myBet.price.toLocaleString()}。`}
+            </div>
+            <p class="muted">本輪得標者：P${pad(hv.winnerSeat)} ${esc(app.room.players[hv.winnerSeat].name)}（價差最接近）</p>
+          </div>`;
+        return;
+      }
+
+      // --- 2A. HELL PLAY CARD ---
+      if (st === 'hell_play') {
+        const myPlayed = app.room.hell.playedCards[app.seat];
+        const used = me.usedCards || [];
+        if (app.room.presenterSeat === app.seat) {
+          box.innerHTML = `
+            <div class="card-panel highlight" style="text-align:center;">
+              <span class="eyebrow">GIFT OWNER · LAST IN ORDER</span>
+              <h3>你是本輪地獄開箱主人</h3>
+              <p class="muted" style="margin:8px 0;">本輪你<strong>不出牌</strong>，自動排在行動順位最後一位，但仍可能收到別人傳來的舊壞禮。</p>
+            </div>`;
+          return;
+        }
+        box.innerHTML = `
+          <div class="card-panel highlight">
+            <span class="eyebrow">MATCH 02 · PLAY A CARD</span>
+            <h3>選擇一張數字牌出牌</h3>
+            <p class="muted" style="margin:4px 0 10px;">每張牌限用一次，出牌後自動轉入個人面朝下棄牌庫。</p>
+            ${myPlayed ? `
+              <div style="text-align:center;padding:12px 0;">
+                <div class="num-card back" style="width:92px;margin:0 auto 10px;font-size:30px;">◆</div>
+                <strong style="color:var(--gold-bright);">已蓋牌出牌（點數 ${myPlayed}）</strong>
+                <p class="muted" style="margin:4px 0 0;">等待全場同時翻牌…</p>
+              </div>
+            ` : `
+              <div class="hand-grid">
+                ${Array.from({ length: 11 }, (_, i) => {
+                  const n = i + 1;
+                  const isUsed = used.includes(n);
+                  return `<button type="button" class="num-card ${isUsed ? 'used' : ''} ${app.selectedCard === n ? 'selected' : ''}" data-pick-card="${n}" ${isUsed ? 'disabled' : ''}>${isUsed ? '✕' : n}</button>`;
+                }).join('')}
+              </div>
+              <button type="button" class="btn-burgundy w-full" id="confirmPlayCard" ${app.selectedCard ? '' : 'disabled'}>
+                ${app.selectedCard ? `蓋牌打出「${app.selectedCard}」點` : '請先點選一張手牌'}
+              </button>
+            `}
+          </div>`;
+        document.querySelectorAll('[data-pick-card]').forEach(b => {
+          b.onclick = () => { app.selectedCard = +b.dataset.pickCard; renderArena(); };
+        });
+        if ($('confirmPlayCard')) {
+          $('confirmPlayCard').onclick = () => {
+            const cardNum = app.selectedCard;
+            askConfirm('確認蓋牌出牌', `確定本輪打出數字牌「${cardNum}」？打出後即無法收回或更改。`, async () => {
+              app.room.hell.playedCards[app.seat] = cardNum;
+              if (!me.usedCards.includes(cardNum)) me.usedCards.push(cardNum);
+              app.selectedCard = null;
+              await writeRoomPath(`hell/playedCards`, { [app.seat]: cardNum });
+              await writeRoomPath(`players/${app.seat}`, { usedCards: me.usedCards });
+              renderArena();
+              showToast(`已蓋牌打出 ${cardNum} 點`);
+            });
+          };
+        }
+        return;
+      }
+
+      // --- 2B. HELL BLIND BID ---
+      if (st === 'hell_bid') {
+        const myBid = app.room.hell.blindBids[app.seat];
+        const maxT = me.tokens;
+        if (app.blindBidAmount > maxT) app.blindBidAmount = maxT;
+        box.innerHTML = `
+          <div class="card-panel highlight">
+            <span class="eyebrow">RULE 13 · BLIND TOKEN BID</span>
+            <h3>最高點數平手・代幣暗標</h3>
+            <div class="callout danger">
+              <strong>注意：</strong>不論輸贏，所有押出的代幣皆<strong>全數繳回公庫、不予退還</strong>。可押 0 枚。
+            </div>
+            ${myBid !== undefined ? `
+              <div class="callout success" style="text-align:center;">
+                <strong>✓ 已秘密押注 ${myBid} 枚代幣</strong><br/>等待並列玩家同時公開…
+              </div>
+            ` : `
+              <div class="bid-display">
+                <div class="muted">本次秘密押注（持有上限 ${maxT} 枚）</div>
+                <strong>${app.blindBidAmount}</strong>
+                <span class="muted"> 枚代幣</span>
+              </div>
+              <div class="stepper-row">
+                <button type="button" id="bidMinus">−</button>
+                <input type="range" id="bidRange" min="0" max="${maxT}" value="${app.blindBidAmount}" />
+                <button type="button" id="bidPlus">+</button>
+              </div>
+              <button type="button" class="btn-gold w-full" id="submitBidBtn">秘密送出暗標（${app.blindBidAmount} 枚）</button>
+            `}
+          </div>`;
+        if ($('bidMinus')) {
+          $('bidMinus').onclick = () => { app.blindBidAmount = Math.max(0, app.blindBidAmount - 1); renderArena(); };
+          $('bidPlus').onclick = () => { app.blindBidAmount = Math.min(maxT, app.blindBidAmount + 1); renderArena(); };
+          $('bidRange').oninput = e => { app.blindBidAmount = +e.target.value; renderArena(); };
+          $('submitBidBtn').onclick = () => {
+            const amt = app.blindBidAmount;
+            askConfirm('確認秘密暗標', `確定押出 ${amt} 枚代幣？不論勝負皆全數繳回公庫。`, async () => {
+              app.room.hell.blindBids[app.seat] = amt;
+              me.tokens = Math.max(0, me.tokens - amt);
+              me.history.unshift({ label: `地獄戰平手暗標繳回`, delta: -amt });
+              await writeRoomPath(`hell/blindBids`, { [app.seat]: amt });
+              await writeRoomPath(`players/${app.seat}`, { tokens: me.tokens });
+              renderHUD();
+              renderArena();
+              showToast(`已押出 ${amt} 枚代幣`);
+            });
+          };
+        }
+        return;
+      }
+
+      // --- 2C. HELL FATE DUEL (52-CARD POKER) ---
+      if (st === 'hell_duel') {
+        const draw = app.room.hell.duelDraw;
+        const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+        const suits = ['♣', '♦', '♥', '♠'];
+        const fmt = idx => {
+          const r = ranks[Math.floor(idx / 4)];
+          const s = suits[idx % 4];
+          return { r, s, red: s === '♥' || s === '♦' };
+        };
+        box.innerHTML = `
+          <div class="card-panel highlight" style="text-align:center;">
+            <span class="eyebrow">RULE 13 · FATE DUEL</span>
+            <h3>同額暗標・撲克命運決鬥</h3>
+            <p class="muted" style="margin:6px 0;">52 張標準撲克牌（無鬼牌），A 最小、K 最大；同點數比 <strong>♠ ＞ ♥ ＞ ♦ ＞ ♣</strong></p>
+            <div class="poker-stage">
+              ${draw ? `
+                <div>
+                  <div class="poker-card ${fmt(draw.mine).red ? 'red' : ''}">
+                    <div class="poker-rank">${fmt(draw.mine).r}</div>
+                    <div class="poker-suit">${fmt(draw.mine).s}</div>
+                  </div>
+                  <div class="muted" style="margin-top:6px;">你的牌</div>
+                </div>
+                <div>
+                  <div class="poker-card ${fmt(draw.opp).red ? 'red' : ''}">
+                    <div class="poker-rank">${fmt(draw.opp).r}</div>
+                    <div class="poker-suit">${fmt(draw.opp).s}</div>
+                  </div>
+                  <div class="muted" style="margin-top:6px;">對手牌</div>
+                </div>
+              ` : `
+                <div class="poker-card back"><div class="poker-suit">◆</div><div style="font-size:12px;">FATE DUEL</div></div>
+              `}
+            </div>
+            ${draw ? `
+              <div class="callout ${draw.mine > draw.opp ? 'success' : 'danger'}">
+                <strong>${draw.mine > draw.opp ? '🏆 你的牌較大，由你得標！' : '對手的牌較大，由對手得標。'}</strong>
+              </div>
+              <button type="button" class="btn-ghost w-full" id="redrawDuelBtn">重新洗牌再抽一次（模擬）</button>
+            ` : `
+              <button type="button" class="btn-gold w-full" id="drawDuelBtn">抽取命運撲克牌</button>
+            `}
+          </div>`;
+        const doDraw = async () => {
+          const a = Math.floor(Math.random() * 52);
+          let b = Math.floor(Math.random() * 51);
+          if (b >= a) b++;
+          app.room.hell.duelDraw = { mine: a, opp: b };
+          await writeRoomPath('hell', { duelDraw: app.room.hell.duelDraw });
+          renderArena();
+        };
+        if ($('drawDuelBtn')) $('drawDuelBtn').onclick = doDraw;
+        if ($('redrawDuelBtn')) $('redrawDuelBtn').onclick = doDraw;
+        return;
+      }
+
+      // --- 2D. HELL ELASTIC FIREWALL ---
+      if (st === 'hell_firewall') {
+        // Build a clear 5-player downstream demo sequence starting from mySeat
+        const seq = [
+          { seat: app.seat, card: 9, hasGift: true, isSelf: true },
+          { seat: app.seat === 2 ? 6 : 2, card: 7, hasGift: true },
+          { seat: app.seat === 3 ? 8 : 3, card: 5, hasGift: false }, // 1st giftless = Firewall
+          { seat: app.seat === 4 ? 9 : 4, card: 3, hasGift: true },  // Behind firewall + has gift => ILLEGAL
+          { seat: app.seat === 5 ? 10 : 5, card: '—', hasGift: false } // Downstream giftless => LEGAL (Elastic!)
+        ];
+        const giftOwner = seq[1].seat; // Assume gift belongs to someone else; let's use X07
+        const firstGiftlessIdx = seq.findIndex((p, idx) => idx > 0 && !p.hasGift);
+        const passedTo = app.room.hell.passedTo;
+
+        box.innerHTML = `
+          <div class="card-panel highlight">
+            <span class="eyebrow">RULE 17 & 18 · ELASTIC FIREWALL</span>
+            <h3>傳出你的舊壞禮（X${pad(me.hellGift || 7)}）</h3>
+            <p class="muted" style="margin:4px 0 10px;">你可以傳給<strong>任意後順位無禮者</strong>，或<strong>第一位無禮者前的有禮者</strong>；不得越過防火牆傳給有禮者。</p>
+            ${passedTo ? `
+              <div class="callout success">
+                <strong>✓ 已將舊壞禮傳給 P${pad(passedTo)} ${esc(app.room.players[passedTo].name)}</strong>
+              </div>
+              <button type="button" class="btn-ghost w-full" id="resetPassBtn">重選傳禮對象（模擬）</button>
+            ` : `
+              <div class="target-list">
+                ${seq.slice(1).map((t, i) => {
+                  const idx = i + 1;
+                  const p = app.room.players[t.seat];
+                  const isWall = idx === firstGiftlessIdx;
+                  const isOriginalOwner = t.seat === (me.hellGift || 7);
+                  const blockedByWall = t.hasGift && idx > firstGiftlessIdx;
+                  const legal = !blockedByWall && !isOriginalOwner;
+                  let badge = legal ? (t.hasGift ? '<span class="target-badge badge-legal">可傳（續連鎖）</span>' : '<span class="target-badge badge-wall">可傳無禮者（即停）</span>') :
+                    (isOriginalOwner ? '<span class="target-badge badge-ban">原主人防自拿</span>' : '<span class="target-badge badge-ban">不可越過防火牆</span>');
+                  return `<button type="button" class="target-item ${legal ? 'legal' : 'illegal'} ${isWall ? 'firewall-wall' : ''}" data-pass-to="${t.seat}" ${legal ? '' : 'disabled'}>
+                    <div class="target-left">
+                      <div class="target-avatar">${avatarSvg(t.seat)}</div>
+                      <div>
+                        <div style="font-weight:700;font-size:14px;">順位 ${idx + 1} · P${pad(t.seat)} ${esc(p.name)}</div>
+                        <div class="muted" style="font-size:12px;">出牌 ${t.card} · ${t.hasGift ? '已有壞禮' : (isWall ? '🛡 第一道防火牆（無禮）' : '後順位無禮者')}</div>
+                      </div>
+                    </div>
+                    ${badge}
+                  </button>`;
+                }).join('')}
+              </div>
+            `}
+          </div>`;
+        document.querySelectorAll('[data-pass-to]').forEach(b => {
+          b.onclick = () => {
+            const targetSeat = +b.dataset.passTo;
+            askConfirm('確認傳遞壞禮', `確定將舊壞禮傳給 P${pad(targetSeat)} ${app.room.players[targetSeat].name}？`, async () => {
+              app.room.hell.passedTo = targetSeat;
+              await writeRoomPath('hell', { passedTo: targetSeat });
+              renderArena();
+              showToast(`已傳禮給 P${pad(targetSeat)}`);
+            });
+          };
+        });
+        if ($('resetPassBtn')) {
+          $('resetPassBtn').onclick = () => { app.room.hell.passedTo = null; renderArena(); };
+        }
+        return;
+      }
+
+      // --- 3A. FINAL SHOWDOWN CARD AUTO-LOCK ---
+      if (st === 'final_lock') {
+        const rem = Array.from({ length: 11 }, (_, i) => i + 1).filter(n => !(me.usedCards || []).includes(n));
+        const pair = rem.length >= 2 ? rem.slice(0, 2) : [rem[0] || 4];
+        const lockedCard = Math.min(...pair);
+        box.innerHTML = `
+          <div class="card-panel highlight" style="text-align:center;">
+            <span class="eyebrow">RULE 22 · SHOWDOWN CARD</span>
+            <h3>終局決戰牌自動鎖定</h3>
+            <p class="muted" style="margin:6px 0 14px;">依規則第二十二條：剩餘兩張手牌者，<strong>必須使用點數較小的那張</strong>作為決戰牌，不得更換。</p>
+            <div style="display:flex;justify-content:center;gap:14px;margin:14px 0;">
+              ${pair.map(n => `
+                <div>
+                  <div class="num-card ${n === lockedCard ? 'locked-small' : 'used'}" style="width:88px;">${n}</div>
+                  <div style="font-size:12px;margin-top:6px;color:${n === lockedCard ? 'var(--gold-bright)' : 'var(--muted)'};">
+                    ${n === lockedCard ? '★ 鎖定決戰牌' : '另行蓋放'}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="callout success">已自動鎖定「${lockedCard}」為你的終局決戰牌，請等待無禮者亮牌。</div>
+          </div>`;
+        return;
+      }
+
+      // --- 3B. FINAL ANONYMOUS VOTE ---
+      if (st === 'final_vote') {
+        const fn = app.room.final;
+        const myCard = 4; // Demo player's locked card
+        const giftlessCard = fn.showdownCard;
+        const shouldYes = myCard < giftlessCard;
+        box.innerHTML = `
+          <div class="card-panel highlight" style="text-align:center;">
+            <span class="eyebrow">RULE 24 · ANONYMOUS HINT</span>
+            <h3>終局匿名提示投票</h3>
+            <p class="muted" style="margin:6px 0 12px;">無禮者已公開決戰牌為 <strong style="color:var(--gold-bright);font-size:18px;">${giftlessCard}</strong>；你的決戰牌為 <strong style="color:var(--gold-bright);font-size:18px;">${myCard}</strong>。</p>
+            <div class="callout">
+              系統自動比對提示：你的牌（${myCard}）<strong>${shouldYes ? '小於' : '大於或等於'}</strong> 無禮者（${giftlessCard}），依規則應投 <strong>${shouldYes ? 'YES' : 'NO'}</strong>。
+            </div>
+            ${fn.myVote ? `
+              <div class="callout success"><strong>✓ 已投入匿名票（${fn.myVote}）</strong><br/>系統僅統計全場 YES 總票數，不記錄投票者身分。</div>
+            ` : `
+              <div class="vote-grid">
+                <button type="button" class="vote-card-btn yes" id="voteYesBtn">
+                  <strong>YES</strong>
+                  <span>我的牌比無禮者小</span>
+                </button>
+                <button type="button" class="vote-card-btn no" id="voteNoBtn">
+                  <strong>NO</strong>
+                  <span>平手或比無禮者大</span>
+                </button>
+              </div>
+            `}
+          </div>`;
+        const castVote = async (v) => {
+          fn.myVote = v;
+          await writeRoomPath(`final/votes/${app.seat}`, { voted: true, value: v });
+          renderArena();
+          showToast('已匿名投票');
+        };
+        if ($('voteYesBtn')) $('voteYesBtn').onclick = () => castVote('YES');
+        if ($('voteNoBtn')) $('voteNoBtn').onclick = () => castVote('NO');
+        return;
+      }
+
+      // --- 3C. FINAL SNIPER & EXTRA SNIPE (-5 TOKENS) ---
+      if (st === 'final_snipe') {
+        const fn = app.room.final;
+        const isLastGiftMine = fn.lastGiftOwner === app.seat;
+        const sniped = fn.snipedSeats || [];
+        const isFirstFree = sniped.length === 0;
+        const canExtra = !isFirstFree && me.tokens >= 5;
+        const done = Boolean(fn.snipeSuccessSeat || fn.acceptedFate);
+
+        // Demo targets (3 legal + 1 excluded)
+        const targets = [
+          { seat: app.seat === 2 ? 6 : 2, card: 5, holdsMyGift: false },
+          { seat: app.seat === 3 ? 7 : 3, card: 9, holdsMyGift: false },
+          { seat: app.seat === 4 ? 8 : 4, card: 7, holdsMyGift: false },
+          { seat: app.seat === 5 ? 9 : 5, card: 3, holdsMyGift: true } // Holds my Hell gift -> excluded
+        ];
+
+        box.innerHTML = `
+          <div class="card-panel highlight">
+            <span class="eyebrow">RULE 25 & 26 · FINAL SNIPER</span>
+            <h3>無禮者抉擇與連續追加狙擊</h3>
+            <div class="metric-grid">
+              <div class="metric-box"><strong>${fn.showdownCard}</strong><span>你的決戰牌</span></div>
+              <div class="metric-box"><strong>${fn.yesCount}</strong><span>匿名 YES 票</span></div>
+              <div class="metric-box"><strong>${isFirstFree ? '免費' : '−5幣'}</strong><span>下次狙擊</span></div>
+            </div>
+            ${done ? `
+              <div class="callout success">
+                ${fn.snipeSuccessSeat
+                  ? `<strong>🎯 狙擊成功！立即停止狙擊</strong><br/>你的牌（${fn.showdownCard}）大於 P${pad(fn.snipeSuccessSeat)}，暫定交換壞禮，進入公開驗證。`
+                  : `<strong>已選擇接受命運</strong><br/>暫定收下最後一份壞禮，進入公開驗證。`}
+              </div>
+              <button type="button" class="btn-ghost w-full" id="resetSnipeBtn">重設本段模擬</button>
+            ` : `
+              <div class="target-list">
+                ${targets.map(t => {
+                  const p = app.room.players[t.seat];
+                  const already = sniped.includes(t.seat);
+                  const excluded = t.holdsMyGift || t.seat === fn.lastGiftOwner;
+                  const canClick = !already && !excluded && (isFirstFree || canExtra);
+                  let badge = already ? '<span class="target-badge badge-ban">✕ 已狙擊失敗</span>'
+                    : excluded ? '<span class="target-badge badge-ban">排除（拿你壞禮）</span>'
+                    : (isFirstFree ? '<span class="target-badge badge-legal">免費狙擊</span>'
+                      : (canExtra ? '<span class="target-badge badge-wall">追加 −5 枚</span>' : '<span class="target-badge badge-ban">代幣不足</span>'));
+                  return `<button type="button" class="target-item ${canClick ? 'legal' : 'illegal'}" data-snipe-seat="${t.seat}" data-snipe-card="${t.card}" ${canClick ? '' : 'disabled'}>
+                    <div class="target-left">
+                      <div class="target-avatar">${avatarSvg(t.seat)}</div>
+                      <div>
+                        <div style="font-weight:700;font-size:14px;">P${pad(t.seat)} ${esc(p.name)}</div>
+                        <div class="muted" style="font-size:12px;">${already ? `翻牌點數：${t.card}（失敗）` : '決戰牌蓋牌中'}</div>
+                      </div>
+                    </div>
+                    ${badge}
+                  </button>`;
+                }).join('')}
+              </div>
+              <button type="button" class="btn-parchment w-full" id="acceptFateBtn" ${isLastGiftMine ? 'disabled' : ''}>
+                ${isLastGiftMine ? '最後一份是你自己的禮物（依第 26 條不可直接收下）' : (sniped.length ? '停止狙擊・收下最後一份壞禮' : '選擇 A｜接受命運（直接收下最後一份）')}
+              </button>
+            `}
+          </div>`;
+
+        document.querySelectorAll('[data-snipe-seat]').forEach(b => {
+          b.onclick = () => {
+            const tSeat = +b.dataset.snipeSeat;
+            const tCard = +b.dataset.snipeCard;
+            const cost = isFirstFree ? 0 : 5;
+            askConfirm(
+              cost ? '消耗 5 枚代幣追加狙擊' : '發動免費狙擊',
+              `確定狙擊 P${pad(tSeat)} ${app.room.players[tSeat].name}？${cost ? '將立即繳回 5 枚代幣至公庫，不論成敗皆不退還。' : '本次為首次免費狙擊。'}`,
+              async () => {
+                if (cost > 0) {
+                  me.tokens -= cost;
+                  me.history.unshift({ label: `終局追加狙擊 P${pad(tSeat)}`, delta: -cost });
+                }
+                if (fn.showdownCard > tCard) {
+                  fn.snipeSuccessSeat = tSeat;
+                  showToast(`狙擊成功！${fn.showdownCard} ＞ ${tCard}`);
+                } else {
+                  fn.snipedSeats.push(tSeat);
+                  showToast(`狙擊失敗：${fn.showdownCard} ${fn.showdownCard === tCard ? '＝' : '＜'} ${tCard}`);
+                }
+                await writeRoomPath('final', { snipedSeats: fn.snipedSeats, snipeSuccessSeat: fn.snipeSuccessSeat });
+                await writeRoomPath(`players/${app.seat}`, { tokens: me.tokens });
+                renderHUD();
+                renderArena();
+              }
+            );
+          };
+        });
+        if ($('acceptFateBtn')) {
+          $('acceptFateBtn').onclick = () => {
+            fn.acceptedFate = true;
+            renderArena();
+            showToast('已選擇接受命運，進入公開驗證');
+          };
+        }
+        if ($('resetSnipeBtn')) {
+          $('resetSnipeBtn').onclick = () => {
+            fn.snipedSeats = [];
+            fn.snipeSuccessSeat = null;
+            fn.acceptedFate = false;
+            renderArena();
+          };
+        }
+        return;
+      }
+
+      // --- 4. COMPLETE: RULE 27 PUBLIC VERIFICATION & HEAVEN UNBOX ---
+      if (st === 'complete') {
+        const fn = app.room.final;
+        box.innerHTML = `
+          <div class="card-panel highlight">
+            <span class="eyebrow">RULE 27 · PUBLIC VERIFICATION</span>
+            <h3>終局公開驗證清單</h3>
+            <p class="muted" style="margin:4px 0 10px;">正式分配禮物前，全員共同核對以下項目：</p>
+            <div class="check-row"><span class="check-dot">✓</span><span>11 人完整 1～11 數字牌組，無重複用牌</span></div>
+            <div class="check-row"><span class="check-dot">✓</span><span>決戰牌符合剩餘手牌較小張規定</span></div>
+            <div class="check-row"><span class="check-dot">✓</span><span>匿名提示 YES 總票數與合法目標相符</span></div>
+            <div class="check-row"><span class="check-dot">✓</span><span>追加狙擊每次確實繳回 5 枚代幣且成功即停</span></div>
+            <div class="divider"></div>
+            ${fn.heavenOpened ? `
+              <div class="callout success" style="text-align:center;">
+                <strong style="font-size:18px;">🎁 MERRY CHRISTMAS!</strong><br/>
+                請現場同步拆開你手上的天堂好禮（H${pad(me.heavenGift || 4)}）！
+              </div>
+            ` : `
+              <button type="button" class="btn-gold w-full" id="openHeavenBtn">驗證完成・倒數同步開啟天堂好禮 ✨</button>
+            `}
+          </div>`;
+        if ($('openHeavenBtn')) {
+          $('openHeavenBtn').onclick = () => {
+            fn.heavenOpened = true;
+            renderArena();
+            showToast('天堂好禮同步開箱！');
+          };
+        }
+      }
+    }
+
+    /* ========================================================================
+       9. TAB 2: MY VAULT & DECK (附錄第六條：僅顯示個人棄牌)
+       ======================================================================== */
+    function renderVault() {
+      const me = myPlayer();
+      const used = me.usedCards || [];
+      const remaining = Array.from({ length: 11 }, (_, i) => i + 1).filter(n => !used.includes(n));
+
+      $('tab-vault').innerHTML = `
+        <div class="card-panel">
+          <span class="eyebrow">MY REMAINING HAND (${remaining.length} / 11)</span>
+          <h3>個人可用數字牌</h3>
+          <div class="hand-grid">
+            ${remaining.map(n => `<div class="num-card">${n}</div>`).join('')}
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <span class="eyebrow">FACE-DOWN DISCARD PILE</span>
+              <h3>個人面朝下棄牌庫（${used.length} 張）</h3>
+            </div>
+            <button type="button" class="btn-ghost" id="togglePeekBtn" style="min-height:36px;padding:6px 10px;font-size:12px;">
+              ${app.peekDiscard ? '蓋回棄牌' : '私下偷看'}
+            </button>
+          </div>
+          <div class="callout" style="font-size:12px;">
+            依附錄第六條公平原則，本區<strong>僅顯示你自己的棄牌</strong>，系統不提供查詢其他玩家已出過的牌。
+          </div>
+          <div class="hand-grid">
+            ${used.length ? used.map(n => `<div class="num-card ${app.peekDiscard ? 'used' : 'back'}">${app.peekDiscard ? n : '◆'}</div>`).join('') : '<p class="muted" style="grid-column:1/-1;">尚無已出過的牌。</p>'}
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <span class="eyebrow">MY HELD GIFTS</span>
+          <h3>目前持有禮物</h3>
+          <div class="grid-2" style="margin-top:10px;">
+            <div style="background:rgba(36,62,50,0.4);border:1px solid #55a67e;border-radius:10px;padding:12px;text-align:center;">
+              <div style="width:44px;margin:0 auto 6px;">${GIFT_HEAVEN_SVG}</div>
+              <strong style="font-size:14px;">${me.heavenGift ? 'H' + pad(me.heavenGift) : '尚未持有'}</strong>
+              <div class="muted" style="font-size:11px;">天堂好禮（終局拆封）</div>
+            </div>
+            <div style="background:rgba(121,31,43,0.35);border:1px solid #c94c5b;border-radius:10px;padding:12px;text-align:center;">
+              <div style="width:44px;margin:0 auto 6px;">${GIFT_HELL_SVG}</div>
+              <strong style="font-size:14px;">${me.hellGift ? 'X' + pad(me.hellGift) : '尚未持有'}</strong>
+              <div class="muted" style="font-size:11px;">地獄壞禮（已開箱）</div>
+            </div>
+          </div>
+        </div>`;
+
+      $('togglePeekBtn').onclick = () => {
+        app.peekDiscard = !app.peekDiscard;
+        renderVault();
+      };
+    }
+
+    /* ========================================================================
+       10. TAB 4: SYNC & SETTINGS
+       ======================================================================== */
+    function renderSyncTab() {
+      const cfg = getFirebaseConfig();
+      $('tab-sync').innerHTML = `
+        <div class="card-panel">
+          <span class="eyebrow">CONNECTION STATUS</span>
+          <h3>連線與房間資訊</h3>
+          <div class="callout ${app.mode === 'demo' ? '' : (app.fbConnected ? 'success' : 'danger')}">
+            <div><strong>目前模式：</strong>${app.mode === 'demo' ? '單機模擬體驗模式 (Demo)' : (app.fbConnected ? '🟢 Firebase RTDB 已連線' : '🔴 Firebase 未連線')}</div>
+            <div><strong>房間代碼：</strong>${esc(app.roomCode)} · <strong>座位：</strong>P${pad(app.seat)} ${esc(app.name)}</div>
+          </div>
+          <div class="grid-2">
+            <button type="button" class="btn-gold" id="syncOpenFbBtn">⚙ Firebase 設定</button>
+            <button type="button" class="btn-ghost" id="copyCfgBtn">複製設定 JSON</button>
+          </div>
+          <button type="button" class="btn-ghost w-full" id="logoutBtn" style="margin-top:10px;color:#ffb8c0;border-color:rgba(201,76,91,0.5);">登出並返回大廳</button>
+        </div>
+        ${app.mode === 'demo' ? `
+          <div class="card-panel">
+            <span class="eyebrow">DEMO HOST SIMULATOR</span>
+            <h3>模擬主持人階段切換器</h3>
+            <p class="muted" style="margin:4px 0 10px;">單機體驗時，可隨時切換至任一遊戲階段測試玩家手機畫面：</p>
+            <div class="demo-stage-grid" id="syncDemoGrid"></div>
+          </div>
+        ` : ''}`;
+
+      $('syncOpenFbBtn').onclick = openFbModal;
+      $('copyCfgBtn').onclick = () => {
+        copyTextSafe(JSON.stringify(cfg || DEFAULT_FIREBASE_CONFIG, null, 2));
+      };
+      $('logoutBtn').onclick = () => {
+        askConfirm('登出玩家終端', '確定要返回登入畫面？', () => {
+          if (app.fbUnsub) app.fbUnsub();
+          app.loggedIn = false;
+          $('appView').hidden = true;
+          $('loginView').hidden = false;
+          $('demoDrawer').hidden = true;
+        });
+      };
+      if ($('syncDemoGrid')) populateDemoGrid($('syncDemoGrid'));
+    }
+
+    function populateDemoGrid(container) {
+      container.innerHTML = DEMO_STAGES.map(s =>
+        `<button type="button" class="${app.room.stage === s.id ? 'active' : ''}" data-set-stage="${s.id}">${s.label}</button>`
+      ).join('');
+      container.querySelectorAll('[data-set-stage]').forEach(b => {
+        b.onclick = () => {
+          app.room.stage = b.dataset.setStage;
+          $('demoDrawer').hidden = true;
+          switchTab('arena');
+          renderAll();
+          showToast('已切換至：' + b.textContent);
+        };
+      });
+    }
+
+    /* ========================================================================
+       11. NAVIGATION, MODALS & BOOTSTRAP
+       ======================================================================== */
+    function switchTab(tab) {
+      app.activeTab = tab;
+      document.querySelectorAll('.tab-view').forEach(v => v.hidden = v.id !== 'tab-' + tab);
+      document.querySelectorAll('.bottom-nav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      window.scrollTo(0, 0);
+    }
+
+    document.querySelectorAll('.bottom-nav .nav-btn').forEach(b => {
+      b.onclick = () => switchTab(b.dataset.tab);
+    });
+
+    $('openWalletBtn').onclick = () => {
+      const me = myPlayer();
+      $('walletHistoryList').innerHTML = `
+        <div class="bid-display" style="margin-top:0;">
+          <div class="muted">目前持有代幣</div>
+          <strong>${me.tokens}</strong>
+        </div>
+        ${(me.history || []).map(h => `
+          <div class="check-row" style="justify-content:space-between;">
+            <span>${esc(h.label)}</span>
+            <strong class="num" style="color:${h.delta >= 0 ? '#6ee0a4' : '#ff8a96'};font-size:16px;">${h.delta >= 0 ? '+' + h.delta : h.delta}</strong>
+          </div>
+        `).join('')}`;
+      $('walletModal').hidden = false;
+    };
+
+    document.querySelectorAll('[data-close-modal]').forEach(b => {
+      b.onclick = () => { $(b.dataset.closeModal).hidden = true; };
+    });
+
+    $('demoFab').onclick = () => {
+      $('demoDrawer').hidden = !$('demoDrawer').hidden;
+      if (!$('demoDrawer').hidden) populateDemoGrid($('demoStageGrid'));
+    };
+    $('closeDemoDrawer').onclick = () => { $('demoDrawer').hidden = true; };
+
+    function renderAll() {
+      if (!app.loggedIn || !app.room) return;
+      renderHUD();
+      renderArena();
+      renderVault();
+      renderSyncTab();
+      if (!$('demoDrawer').hidden) populateDemoGrid($('demoStageGrid'));
+    }
+
+// The original demo remains completely independent of live state.
+let live=null, liveOff=[], livePublic=null, liveLedger=null, liveSubmission=null, liveConn=false, livePhase='', liveBusy=false;
+const liveError=e=>showToast('操作未完成：'+(e?.message||e));
+function liveStop(){liveOff.forEach(f=>f());liveOff=[];livePublic=null;liveLedger=null;liveSubmission=null;liveConn=false;livePhase='';}
+async function liveJoin(){
+ const room=$('roomCodeInput').value.trim(), name=$('playerNameInput').value.trim(), pin=$('pinInput').value.trim(), seat=app.seat;
+ if(!/^\d{4,6}$/.test(room)||!name||!/^\d{6}$/.test(pin))return showToast('請輸入房間代碼、暱稱及主持人提供的 6 碼入座碼');
+ const btn=$('enterBtn');btn.disabled=true;try{liveStop();live=live||await sdk('player');if(!live.auth.currentUser)await live.u.signInAnonymously(live.auth);const {d,db,auth}=live;const root=`rooms/${room}`, ref=p=>d.ref(db,root+'/'+p);const snap=await d.get(ref('public'));if(!snap.exists()||snap.val().version!==1)throw Error('房間未建立，請主持人先建立新版房間');
+ const claim=ref('claims/'+seat);await d.runTransaction(claim,old=>old?(old.uid===auth.currentUser.uid?old:undefined):{uid:auth.currentUser.uid,code:pin,name});const c=(await d.get(claim)).val();if(c?.uid!==auth.currentUser.uid)throw Error('座位已被使用或入座碼錯誤');
+ app.roomCode=room;app.name=c.name;app.loggedIn=true;app.activeTab='arena';$('loginView').hidden=true;$('appView').hidden=false;$('demoFab').hidden=true;switchTab('arena');
+ liveOff.push(d.onValue(d.ref(db,'.info/connected'),s=>{liveConn=s.val()===true;livePaint();}));
+ liveOff.push(d.onValue(ref('ledger/'+seat),s=>{liveLedger=s.val()||{tokens:0};livePaint();},liveError));
+ let offSub=null;liveOff.push(()=>offSub?.());
+ liveOff.push(d.onValue(ref('public'),s=>{const p=s.val();if(!p){liveStop();app.loggedIn=false;$('loginView').hidden=false;$('appView').hidden=true;return showToast('房間已關閉');}const changed=livePhase!==p.phaseId;livePublic=p;if(changed){livePhase=p.phaseId;liveSubmission=null;offSub?.();offSub=d.onValue(ref(`submissions/${p.phaseId}/${seat}`),v=>{liveSubmission=v.val();livePaint();},liveError);switchTab('arena');}livePaint();},liveError));
+ }catch(e){liveError(e);}finally{btn.disabled=false;}}
+async function liveSubmit(payload){if(!liveConn||liveBusy||!livePublic?.open||liveSubmission||!arr(livePublic.eligible).includes(app.seat)||(livePublic.deadline&&Date.now()>=livePublic.deadline))return showToast('本階段目前不可提交');const p=livePublic;liveBusy=true;livePaint();try{const {d,db}=live;await d.set(d.ref(db,`rooms/${app.roomCode}/submissions/${p.phaseId}/${app.seat}`),{...payload,stage:p.stage});showToast('已送達主持人・鎖定成功');}catch(e){liveError(e);}finally{liveBusy=false;livePaint();}}
+let lastArenaSignature='';
+function livePaint(){if(!app.loggedIn||app.mode!=='live'||!livePublic||!liveLedger)return;const p=livePublic,m=liveLedger,me=p.players[app.seat]||{};document.body.dataset.phase=phaseGroup(p.stage);$('hudAvatar').innerHTML=avatarSvg(app.seat);$('hudSeat').textContent='P'+pad(app.seat);$('hudName').textContent=app.name;$('hudStage').textContent=`${STAGES[p.stage]} · R${p.round}`;$('hudTokens').textContent=m.tokens||0;$('hudCoinIcon').innerHTML=COIN_SVG;$('hudHeavenIcon').innerHTML=GIFT_HEAVEN_SVG;$('hudHellIcon').innerHTML=GIFT_HELL_SVG;$('hudHeavenText').textContent=me.heavenGift?'天堂 H'+pad(me.heavenGift):'天堂：尚無';$('hudHellText').textContent=me.hellGift?'地獄 X'+pad(me.hellGift):'地獄：尚無';
+ const signature=JSON.stringify([p,m,liveSubmission,liveConn,liveBusy]);if(signature!==lastArenaSignature){lastArenaSignature=signature;liveArena();}
+ $('tab-vault').innerHTML=`<div class="card-panel"><span class="eyebrow">MY HAND</span><h3>個人牌庫</h3><div class="hand-grid">${remain(m).map(n=>`<div class="num-card">${n}</div>`).join('')}</div><p class="muted">已使用 ${arr(m.usedCards).length} 張；只顯示個人資料。</p></div>`;
+ $('tab-sync').innerHTML=`<div class="card-panel"><h3>連線狀態</h3><p>${liveConn?'🟢 即時連線':'🔴 連線中斷，禁止提交'}</p><p>房間 ${esc(app.roomCode)} · P${pad(app.seat)}</p><button class="btn-ghost w-full" id="liveExit">返回大廳</button></div>`;$('liveExit').onclick=()=>{liveStop();lastArenaSignature='';app.loggedIn=false;$('appView').hidden=true;$('loginView').hidden=false;};
+}
+function liveArena(){const p=livePublic,m=liveLedger,s=app.seat,stage=p.stage,eligible=arr(p.eligible).includes(s),submitted=liveSubmission,can=eligible&&p.open&&liveConn&&!liveBusy&&!submitted&&(!p.deadline||Date.now()<p.deadline);const box=$('tab-arena');let body='';const wait=t=>`<div class="callout">${esc(t)}</div>`;const btn=(id,t)=>`<button class="btn-gold w-full" id="${id}">${t}</button>`;const who=n=>`P${pad(n)} ${esc(p.players[n]?.name||'')}`;const targets=ns=>`<div class="target-list">${ns.map(n=>`<button class="target-item legal" data-live-target="${n}"><div class="target-left"><div class="target-avatar">${avatarSvg(n)}</div>${who(n)}</div></button>`).join('')}</div>`;
+ if(stage==='heaven_reveal')body=`<h3>盲盒 ${esc(p.truthBox||'—')} · NT$ ${Number(p.truthPrice||0).toLocaleString()}</h3>${wait(p.winnerSeat?'得標 '+who(p.winnerSeat):'本輪未指定得標者')}`;
+ else if(stage==='hell_duel')body=`<h3>撲克牌決鬥</h3>${wait('現場抽牌，由主持人確認結果。A 最小，K 最大；♠ ＞ ♥ ＞ ♦ ＞ ♣。')}${p.duelWinner?wait('勝出：'+who(p.duelWinner)):''}`;
+ else if(stage==='final_lock')body=`<h3>你的決戰牌</h3><div class="hand-grid">${remain(m).map(n=>`<div class="num-card ${n===card(m)?'locked-small':''}">${n}</div>`).join('')}</div>${wait(remain(m).length===2?'較小點數 '+card(m)+' 為決戰牌':'剩餘牌數不是 2，請主持人核對')}`;
+ else if(stage==='complete')body=`<h3>${p.heavenOpened?'同步開箱！':'等待公開驗證'}</h3>${wait(p.heavenOpened?'請拆開天堂好禮':'請依主持人指示核對全場紀錄')}`;
+ else if(submitted)body=`<div class="wax-seal-box"><div class="wax-seal">◆</div><h3>已提交・等待主持人</h3><p class="muted">本階段不重複提交</p></div>`;
+ else if(!can)body=wait(!liveConn?'離線，重新連線後才能操作':!eligible?'本階段你不需操作，等待主持人':!p.open?'主持人已收單':liveBusy?'送出中…':'時間已到，等待主持人');
+ else if(stage==='prep'||stage==='heaven_bet')body=`<h3>${stage==='prep'?'封存好禮答案':'猜測 '+who(p.presenterSeat)+' 的好禮'}</h3><div class="ab-grid"><button class="ab-btn selected" data-live-box="A">盲盒 A</button><button class="ab-btn" data-live-box="B">盲盒 B</button></div><label>${stage==='prep'?'實際購買價格（不含運費）':'預估價格'} NT$</label><input id="livePrice" type="number" min="1" inputmode="numeric" placeholder="輸入金額">${btn('liveSend','確認鎖定')}`;
+ else if(stage==='hell_play')body=`<h3>選擇一張未使用數字牌</h3><div class="hand-grid">${remain(m).map(n=>`<button class="num-card" data-live-card="${n}">${n}</button>`).join('')}</div>${btn('liveSend','確認蓋牌')}`;
+ else if(stage==='hell_bid')body=`<h3>秘密暗標</h3>${wait('不論輸贏，押出代幣全數繳回。可押 0 枚。')}<input id="liveBid" type="number" inputmode="numeric" min="0" max="${m.tokens||0}" value="0">${btn('liveSend','確認暗標')}`;
+ else if(stage==='hell_firewall')body=`<h3>傳出 X${pad(p.passingGift||0)}</h3>${targets(legalPass(p))}`;
+ else if(stage==='final_vote')body=`<h3>匿名提示投票</h3>${wait('無禮者決戰牌 '+p.showdownCard+'；你的決戰牌 '+card(m))}<div class="vote-grid"><button class="vote-card-btn yes" id="liveYes" ${card(m)<p.showdownCard?'':'disabled'}>YES</button><button class="vote-card-btn no" id="liveNo" ${card(m)>=p.showdownCard?'':'disabled'}>NO</button></div>`;
+ else if(stage==='final_snipe')body=`<h3>選擇狙擊對象</h3>${wait('決戰牌 '+p.showdownCard+' · YES '+(p.yesCount||0)+' 票 · '+(arr(p.snipedSeats).length?'追加 5 幣':'首次免費'))}${(!arr(p.snipedSeats).length||m.tokens>=5)?targets(legalSnipe(p)):wait('代幣不足')}${p.lastGiftOwner!==s?btn('liveAccept','接受命運・停止狙擊'):wait('最後一份是自己的壞禮，不可直接收下')}`;
+ box.innerHTML=`<div class="timer-bar"><span>${liveConn?'● 已連線':'○ 離線'}</span><strong id="liveClock"></strong></div><div class="card-panel highlight"><span class="eyebrow">LIVE · R${p.round}</span><h3>${STAGES[stage]}</h3><p class="muted">${esc(p.notice||'')}</p><div class="divider"></div>${body}</div>`;
+ let choice='A',picked=0;box.querySelectorAll('[data-live-box]').forEach(b=>b.onclick=()=>{choice=b.dataset.liveBox;box.querySelectorAll('[data-live-box]').forEach(x=>x.classList.toggle('selected',x===b));});box.querySelectorAll('[data-live-card]').forEach(b=>b.onclick=()=>{picked=+b.dataset.liveCard;box.querySelectorAll('[data-live-card]').forEach(x=>x.classList.toggle('selected',x===b));});
+ if($('liveSend'))$('liveSend').onclick=()=>{let v;if(stage==='prep'||stage==='heaven_bet'){const price=+$('livePrice').value;if(!Number.isInteger(price)||price<1||price>10000000)return showToast('請輸入有效整數價格');v={box:choice,price};}else if(stage==='hell_play'){if(!picked)return showToast('請先選牌');v={card:picked};}else{const bid=+$('liveBid').value;if(!Number.isInteger(bid)||bid<0||bid>m.tokens)return showToast('請確認暗標金額');v={bid};}askConfirm('鎖定提交','確認後不可修改。',()=>{if(livePublic.phaseId===p.phaseId)liveSubmit(v);});};
+ box.querySelectorAll('[data-live-target]').forEach(b=>b.onclick=()=>askConfirm('確認目標','選擇 '+who(+b.dataset.liveTarget)+'？',()=>{if(livePublic.phaseId===p.phaseId)liveSubmit({target:+b.dataset.liveTarget});}));if($('liveYes'))$('liveYes').onclick=()=>liveSubmit({vote:'YES'});if($('liveNo'))$('liveNo').onclick=()=>liveSubmit({vote:'NO'});if($('liveAccept'))$('liveAccept').onclick=()=>askConfirm('接受命運','確定停止狙擊？',()=>{if(livePublic.phaseId===p.phaseId)liveSubmit({accept:true});});
+}
+setInterval(()=>{if(app.mode==='live'&&livePublic&&$('liveClock')){const n=livePublic.deadline?Math.max(0,Math.ceil((livePublic.deadline-Date.now())/1000)):null;$('liveClock').textContent=n===null?'主持人控制':`${Math.floor(n/60)}:${pad(n%60)}`;if(n===0&&$('liveSend'))$('liveSend').disabled=true;}},500);
+
+    // Boot
+    const roomFromLink=new URLSearchParams(location.search).get('room');
+    if(roomFromLink && /^\d{4,6}$/.test(roomFromLink)) $('roomCodeInput').value=roomFromLink;
+    renderSeatGrid();
+    updateLoginHints();
+  </script>
+</body>
+</html>
