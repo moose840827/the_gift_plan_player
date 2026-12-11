@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#121916"><title>THE GIFT PLAN｜R5</title>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#121916"><title>THE GIFT PLAN｜R6</title>
 <link rel="icon" type="image/svg+xml" href="favicons/02_player/favicon-player.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="favicons/02_player/favicon-player-32.png" />
 <link rel="shortcut icon" href="favicons/02_player/favicon-player.ico" />
@@ -110,7 +110,7 @@ body{max-width:460px} header{position:sticky;top:0;padding:12px 16px;min-height:
     ROOM
     <span id="roomLabel">
     </span>
-    · R5
+    · R6
    </div>
    <h2 id="current">
    </h2>
@@ -1130,12 +1130,28 @@ body{max-width:460px} header{position:sticky;top:0;padding:12px 16px;min-height:
 [hidden]{display:none!important}.main-area{padding-bottom:24px}.login-view{min-height:100dvh}.entry-foot{text-align:center;margin-top:16px}.entry-foot a{color:var(--gold);font-size:13px;text-decoration:none;padding:12px;display:inline-block}.waiting{padding:28px 18px;text-align:center;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}.waiting-mark{font-size:46px;color:var(--gold);margin:20px}.waiting h2{color:var(--gold-bright)}.waiting .muted{margin-bottom:25px}.timer-bar{justify-content:space-between}.timer-digits{font-size:26px}.hud-avatar{width:48px;height:48px}.hud-gifts{margin-top:10px}.main-area .card-panel h3{margin-bottom:12px}.login-brand{margin-bottom:36px}.login-view .card-panel{padding:22px 18px}.field-row{margin-bottom:18px}.login-view button{min-height:52px}.exit-small{color:var(--muted);font-size:12px;text-align:center;margin-top:18px;display:block;text-decoration:none}
 /* R5 */ .main-area{padding:12px 12px 24px}.hand-grid{grid-template-columns:repeat(4,1fr)}.card-panel{box-shadow:none}.main-area .card-panel{padding:14px}.login-brand h1{font-size:32px}
 
+
+/* R6 · player-only motion system */
+.waiting{min-height:100dvh;min-height:100svh;padding:32px 24px;gap:6px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#355c4a45,transparent 62%)}
+.waiting h2{font-size:24px;margin:12px 0 0}.waiting p{margin:3px 0}.waiting .muted{margin:4px 0 20px}.waiting #leaveLobby{align-self:center;margin-top:26px;min-height:40px;padding:7px 18px;font-size:12px;border-color:#bca16c44}
+.role-stage{position:relative;isolation:isolate;width:min(232px,68vw);aspect-ratio:1;margin:30px auto 16px;display:grid;place-items:center}
+.role-ring{position:absolute;inset:0;border:1px solid #bca16c66;transform:rotate(45deg) scale(.78);z-index:-1}.role-ring:after{content:'';position:absolute;inset:9px;border:1px solid #bca16c33}.role-ring:before{content:'◆';position:absolute;top:-12px;left:calc(50% - 7px);color:#e8cc90;font-size:14px}
+.role-portrait{width:64%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f6f2e8,#d6cbb4);border:2px solid #bca16c;display:grid;place-items:center;padding:12px;box-shadow:0 0 30px #bca16c20;overflow:hidden}.role-portrait svg{width:100%;height:100%;display:block}.role-portrait.cycle-in svg{animation:tgp-cycle .46s cubic-bezier(.2,.7,.3,1) both}.role-label{font:700 14px var(--en);letter-spacing:.18em;color:#bca16c}.role-number{font:700 clamp(58px,18vw,86px)/.94 var(--en);letter-spacing:.04em;color:#e8cc90;margin:10px 0 6px}.role-reveal .role-ring{animation:tgp-ring 1.4s ease-out both;transform:rotate(45deg) scale(.78)}.role-reveal .role-portrait{animation:tgp-reveal .85s cubic-bezier(.2,.85,.25,1) both;box-shadow:0 0 48px #bca16c35}.role-reveal .role-number,.role-reveal #revealName,.role-reveal .reveal-note,.role-reveal #revealContinue{animation:tgp-enter .6s .25s both}.role-reveal #revealContinue{margin:22px auto 0;width:min(100%,300px);min-height:52px}.role-reveal h2{margin:5px 0}.role-reveal .reveal-note{font-size:13px;color:#a5b2a8;margin:12px 0}.role-dots{display:flex;justify-content:center;gap:5px;margin:15px 0 0}.role-dots span{width:5px;height:5px;border-radius:50%;background:#bca16c38;transition:background .2s,transform .2s}.role-dots span.active{background:#e8cc90;transform:scale(1.5)}
+@keyframes tgp-cycle{from{opacity:0;transform:translateY(9px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes tgp-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tgp-reveal{0%{opacity:.1;transform:scale(.74) rotate(-8deg)}65%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes tgp-ring{from{opacity:0;transform:rotate(25deg) scale(.53)}to{opacity:1;transform:rotate(45deg) scale(.78)}}
+@keyframes tgp-selected{0%{filter:brightness(1)}45%{filter:brightness(1.3)}100%{filter:brightness(1)}}
+@keyframes tgp-coin{0%,100%{transform:scale(1)}45%{transform:scale(1.17);color:#fff4cb}}
+@keyframes tgp-result{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+#tab-arena.stage-enter>.card-panel{animation:tgp-enter .32s ease-out both}.wax-seal{animation:none}.submission-enter .wax-seal{animation:sealStamp .45s cubic-bezier(.2,1.4,.4,1) both}.result-enter .result-motion{animation:tgp-result .42s ease-out both}.wallet-btn.value-change strong,.gift-chip.value-change{animation:tgp-coin .45s ease-out both}.tap-motion{animation:tgp-selected .24s ease-out both}.ab-btn,.target-item,.vote-card-btn{transition:background .18s,border-color .18s,transform .15s}.main-area button:active:not(:disabled){transform:scale(.97)}.main-area .num-card.selected:active{transform:translateY(-4px) scale(.98)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 </style>
 <div class="app-shell">
  <section class="login-view" id="loginView">
   <div class="login-brand">
    <span class="eyebrow">
-    RULEBOOK V8.0 · LIVE GAME · R5
+    RULEBOOK V8.0 · LIVE GAME · R6
    </span>
    <h1>
     THE GIFT PLAN
@@ -1169,24 +1185,19 @@ body{max-width:460px} header{position:sticky;top:0;padding:12px 16px;min-height:
    </a>
   </div>
  </section>
- <section class="waiting" hidden="" id="waitingView">
-  <span class="eyebrow" style="align-self:center">
-   PLAYER LOBBY
-  </span>
-  <div class="waiting-mark">
-   ◆
-  </div>
-  <h2>
-   報到成功
-  </h2>
-  <p id="waitingName">
-  </p>
-  <p class="muted">
-   等待主持人分配角色
-  </p>
-  <button class="btn-ghost" id="leaveLobby" type="button">
-   取消報到
-  </button>
+ <section class="waiting" hidden id="waitingView">
+ <span class="eyebrow" style="align-self:center">PLAYER LOBBY · 11 IDENTITIES</span>
+ <div class="role-stage" aria-hidden="true"><div class="role-ring"></div><div class="role-portrait" id="lobbyPortrait"></div></div>
+ <div class="role-label" id="lobbyRoleLabel" aria-hidden="true">P01</div><div class="role-dots" id="roleDots" aria-hidden="true"></div>
+ <h2>你的角色，即將揭曉</h2><p id="waitingName"></p><p class="muted">報到成功 · 等待主持人隨機分配</p>
+ <button class="btn-ghost" id="leaveLobby" type="button">取消報到</button>
+ </section>
+ <section class="waiting role-reveal" hidden id="roleReveal" aria-labelledby="revealTitle">
+ <span class="eyebrow" style="align-self:center">IDENTITY REVEALED</span>
+ <div class="role-stage" aria-hidden="true"><div class="role-ring"></div><div class="role-portrait" id="revealPortrait"></div></div>
+ <div class="role-number" id="revealSeat"></div><h2 id="revealTitle">你的專屬角色</h2><h2 id="revealName"></h2>
+ <p class="reveal-note">記住你的編號。你的遊戲，現在開始。</p>
+ <button class="btn-gold" id="revealContinue" type="button">進入戰局 →</button>
  </section>
  <div hidden="" id="appView">
   <header class="hud">
@@ -1262,7 +1273,7 @@ body{max-width:460px} header{position:sticky;top:0;padding:12px 16px;min-height:
 </template>
 <script>
 const hostMode=new URLSearchParams(location.search).get("host")==="1";
-document.title="THE GIFT PLAN｜R5・"+(hostMode?"主持人":"玩家");
+document.title="THE GIFT PLAN｜R6・"+(hostMode?"主持人":"玩家");
 document.body.append(document.getElementById(hostMode?"host-template":"player-template").content.cloneNode(true));
 </script>
 <!-- 主持人控制與結算 -->
@@ -1534,30 +1545,42 @@ function legalSnipe(pub){return SEATS.filter(s=>s!==pub.giftlessSeat&&s!==pub.la
 
 let live=null, liveOff=[], seatOff=[], livePublic=null, liveLedger=null, liveSubmission=null, liveConn=false, livePhase='', liveBusy=false, subReady=false, registrationRef=null,joinedSession=null;
 const app={mode:'live',loggedIn:false,seat:0,roomCode:'',name:''};
+// R6: presentation-only state; server remains the sole authority for role assignment.
+const reducedMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let carouselTimer=null,carouselIndex=0,revealKey='',revealPending=false,seenRoles=new Set();
+let visualPhase='',visualSubmitted=false,visualResult='',visualWallet=null;
+function motion(el,cls){if(!el||reducedMotion())return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
+function stopCarousel(){clearInterval(carouselTimer);carouselTimer=null;}
+function showCarousel(){stopCarousel();carouselIndex=Math.floor(Math.random()*11);$('roleDots').innerHTML=SEATS.map(()=>'<span></span>').join('');const tick=()=>{if($('waitingView').hidden){stopCarousel();return;}const n=SEATS[carouselIndex%11];$('lobbyPortrait').innerHTML=avatarSvg(n);$('lobbyRoleLabel').textContent='P'+pad(n);Array.from($('roleDots').children).forEach((dot,i)=>dot.classList.toggle('active',i===carouselIndex%11));motion($('lobbyPortrait'),'cycle-in');carouselIndex++;};tick();if(!reducedMotion())carouselTimer=setInterval(tick,1050);}
+function resetVisual(){stopCarousel();revealPending=false;revealKey='';$('roleReveal').hidden=true;visualPhase='';visualSubmitted=false;visualResult='';visualWallet=null;draftPhase='';$('confirmModal').hidden=true;}
+function showRole(seat){stopCarousel();$('waitingView').hidden=true;revealKey='TGP_ROLE_SEEN:'+app.roomCode+':'+joinedSession+':'+seat;let seen=seenRoles.has(revealKey);try{seen=seen||localStorage.getItem(revealKey)==='1';}catch{}if(seen){$('roleReveal').hidden=true;$('appView').hidden=false;return;}revealPending=true;$('appView').hidden=true;$('roleReveal').hidden=false;$('revealPortrait').innerHTML=avatarSvg(seat);$('revealSeat').textContent='P'+pad(seat);$('revealName').textContent=app.name;$('revealContinue').focus({preventScroll:true});window.scrollTo(0,0);}
+$('revealContinue').onclick=()=>{if(!revealPending||!app.loggedIn||!app.seat)return;seenRoles.add(revealKey);try{localStorage.setItem(revealKey,'1');}catch{}revealPending=false;$('roleReveal').hidden=true;$('appView').hidden=false;lastArenaSignature='';visualPhase='';livePaint();window.scrollTo(0,0);};
+
 const liveError=e=>{const msg='操作未完成：'+(e?.message||e);showToast(msg);if(!$('loginView').hidden){$('joinError').textContent=msg;$('joinError').hidden=false;}};
-function liveStop(){liveOff.forEach(f=>f());seatOff.forEach(f=>f());liveOff=[];seatOff=[];livePublic=null;liveLedger=null;liveSubmission=null;liveConn=false;livePhase='';subReady=false;app.loggedIn=false;app.seat=0;lastArenaSignature='';}
+function liveStop(){resetVisual();liveOff.forEach(f=>f());seatOff.forEach(f=>f());liveOff=[];seatOff=[];livePublic=null;liveLedger=null;liveSubmission=null;liveConn=false;livePhase='';subReady=false;app.loggedIn=false;app.seat=0;lastArenaSignature='';}
 function returnLobby(msg){try{localStorage.removeItem('TGP_ACTIVE_PLAYER_R5')}catch{}liveStop();$('appView').hidden=true;$('waitingView').hidden=true;$('loginView').hidden=false;if(msg)liveError(Error(msg));}
 async function liveJoin(resume=null){
  const room=$('roomCodeInput').value.trim(), name=$('playerNameInput').value.trim();if(!/^\d{4,6}$/.test(room)||!name||name.length>16)return liveError(Error('請輸入姓名及 4–6 位數房間號碼'));
  const btn=$('enterBtn');btn.disabled=true;btn.textContent='正在報到…';$('joinError').hidden=true;
  let step='Firebase 匿名驗證';try{liveStop();live=live||await sdk('player');if(!live.auth.currentUser){if(resume)return;await live.u.signInAnonymously(live.auth);}const {d,db,auth}=live;if(!auth.currentUser?.isAnonymous)throw Error('目前玩家端身分不是匿名帳戶，請使用無痕分頁重新報到');step='讀取房間公開資料';const uid=auth.currentUser.uid,root=`rooms/${room}`,ref=p=>d.ref(db,root+'/'+p);const snap=await d.get(ref('public'));const pub=snap.val();if(!pub||pub.version!==2)throw Error('找不到新版房間，請確認房號');
  joinedSession=pub.sessionId||null;if(resume&&(resume.session!==joinedSession||resume.uid!==uid)){try{localStorage.removeItem('TGP_ACTIVE_PLAYER_R5')}catch{}return;}registrationRef=ref('registrations/'+uid);step='讀取個人報到資料';const old=(await d.get(registrationRef)).val();if(!old){if(resume)return;if(!pub.lobbyOpen)throw Error('本局已開始，請聯絡主持人');step='寫入個人報到資料';await d.set(registrationRef,joinedSession?{name,sessionId:joinedSession}:{name});}
- app.roomCode=room;app.name=old?.name||name;app.loggedIn=true;try{localStorage.setItem('TGP_LAST_ENTRY_V2',JSON.stringify({room,name:app.name}));localStorage.setItem('TGP_ACTIVE_PLAYER_R5',JSON.stringify({room,name:app.name,session:joinedSession,uid}));}catch(e){}$('loginView').hidden=true;$('waitingView').hidden=false;$('waitingName').textContent=app.name+' · 房間 '+room;
+ app.roomCode=room;app.name=old?.name||name;app.loggedIn=true;try{localStorage.setItem('TGP_LAST_ENTRY_V2',JSON.stringify({room,name:app.name}));localStorage.setItem('TGP_ACTIVE_PLAYER_R5',JSON.stringify({room,name:app.name,session:joinedSession,uid}));}catch(e){}$('loginView').hidden=true;$('waitingView').hidden=false;$('waitingName').textContent=app.name+' · 房間 '+room;showCarousel();
  liveOff.push(d.onValue(registrationRef,s=>{if(!s.exists()||(s.val().sessionId||null)!==joinedSession)returnLobby('本局已結束或報到已取消，請重新入場');},liveError));
  liveOff.push(d.onValue(ref('public'),s=>{const current=s.val();if(!current||(current.sessionId||null)!==joinedSession)returnLobby('本局已結束，請重新入場');},liveError));
  liveOff.push(d.onValue(d.ref(db,'.info/connected'),s=>{liveConn=s.val()===true;livePaint();}));
- liveOff.push(d.onValue(ref('assignments/'+uid),s=>{const seat=Number(s.val());if(!SEATS.includes(seat)||app.seat===seat)return;seatOff.forEach(f=>f());seatOff=[];app.seat=seat;liveLedger=null;livePublic=null;livePhase='';subReady=false;$('waitingView').hidden=true;$('appView').hidden=false;$('tab-arena').innerHTML='<div class="card-panel">正在載入你的角色…</div>';let offSub=null;seatOff.push(()=>offSub?.());
+ liveOff.push(d.onValue(ref('assignments/'+uid),s=>{const seat=Number(s.val());if(!SEATS.includes(seat)||app.seat===seat)return;seatOff.forEach(f=>f());seatOff=[];app.seat=seat;liveLedger=null;livePublic=null;livePhase='';subReady=false;$('tab-arena').innerHTML='<div class="card-panel">正在載入你的角色…</div>';showRole(seat);let offSub=null;seatOff.push(()=>offSub?.());
  seatOff.push(d.onValue(ref('ledger/'+seat),s=>{liveLedger=s.val()||{tokens:0};livePaint();},liveError));
  seatOff.push(d.onValue(ref('public'),s=>{const p=s.val();if(!p||(p.sessionId||null)!==joinedSession){returnLobby('房間已關閉，請重新入場');return;}const changed=livePhase!==p.phaseId;livePublic=p;if(changed){livePhase=p.phaseId;liveSubmission=null;subReady=false;offSub?.();offSub=d.onValue(ref(`submissions/${p.phaseId}/${seat}`),v=>{liveSubmission=v.val();subReady=true;livePaint();},liveError);window.scrollTo(0,0);}livePaint();},liveError));},liveError));
  }catch(e){const denied=/permission.denied|permission denied/i.test(String(e?.code||'')+' '+String(e?.message||e));liveError(Error(step+'失敗：'+(denied?'資料庫權限拒絕。請主持人確認新版 Rules 已發布，且房間尚在報到階段。':(e?.message||e))));}finally{btn.disabled=false;btn.textContent='進入遊戲 →';}}
 $('joinForm').onsubmit=e=>{e.preventDefault();liveJoin();};$('leaveLobby').onclick=async()=>{try{const expected=joinedSession;const res=await live.d.runTransaction(registrationRef,r=>r===null?null:(r.sessionId||null)===expected?null:undefined,{applyLocally:false});if(!res.committed)throw Error('報到已變更，請重新進入');returnLobby();}catch(e){liveError(e);}};
 async function liveSubmit(payload){if(!subReady||!liveConn||liveBusy||!livePublic?.open||liveSubmission||!arr(livePublic.eligible).includes(app.seat)||(livePublic.deadline&&Date.now()>=livePublic.deadline))return showToast('本階段目前不可提交');const p=livePublic;liveBusy=true;livePaint();try{const {d,db}=live;await d.set(d.ref(db,`rooms/${app.roomCode}/submissions/${p.phaseId}/${app.seat}`),{...payload,stage:p.stage});showToast('已送達主持人・鎖定成功');}catch(e){liveError(e);}finally{liveBusy=false;livePaint();}}
 let lastArenaSignature='';
-function livePaint(){if(!app.loggedIn||app.mode!=='live'||!livePublic||!liveLedger)return;const p=livePublic,m=liveLedger,me=p.players[app.seat]||{};document.body.dataset.phase=phaseGroup(p.stage);$('hudAvatar').innerHTML=avatarSvg(app.seat);$('hudSeat').textContent='P'+pad(app.seat);$('hudName').textContent=me.name||app.name;$('hudStage').textContent=`${STAGES[p.stage]} · R${p.round}`;$('hudTokens').textContent=m.tokens||0;$('hudCoinIcon').innerHTML=COIN_SVG;$('hudHeavenIcon').innerHTML=GIFT_HEAVEN_SVG;$('hudHellIcon').innerHTML=GIFT_HELL_SVG;$('hudHeavenText').textContent=me.heavenGift?'天堂 H'+pad(me.heavenGift):'天堂：尚無';$('hudHellText').textContent=me.hellGift?'地獄 X'+pad(me.hellGift):'地獄：尚無';
- const signature=JSON.stringify([p.phaseId,p.open,p.settled,p.deadline,p.stage,p.result,p.revisionSeats?.[app.seat],p.eligible,p.players,p.showdownCard,p.snipedSeats,p.yesCount,p.heavenOpened,p.duelWinner,p.truthBox,p.truthPrice,p.winnerSeat,m,liveSubmission,liveConn,liveBusy,subReady]);if(signature!==lastArenaSignature){lastArenaSignature=signature;liveArena();}
+function livePaint(){if(!app.loggedIn||app.mode!=='live'||!livePublic||!liveLedger||revealPending)return;const p=livePublic,m=liveLedger,me=p.players[app.seat]||{};document.body.dataset.phase=phaseGroup(p.stage);$('hudAvatar').innerHTML=avatarSvg(app.seat);$('hudSeat').textContent='P'+pad(app.seat);$('hudName').textContent=me.name||app.name;$('hudStage').textContent=`${STAGES[p.stage]} · R${p.round}`;$('hudTokens').textContent=m.tokens||0;$('hudCoinIcon').innerHTML=COIN_SVG;$('hudHeavenIcon').innerHTML=GIFT_HEAVEN_SVG;$('hudHellIcon').innerHTML=GIFT_HELL_SVG;$('hudHeavenText').textContent=me.heavenGift?'天堂 H'+pad(me.heavenGift):'天堂：尚無';$('hudHellText').textContent=me.hellGift?'地獄 X'+pad(me.hellGift):'地獄：尚無';
+ const wallet=[m.tokens||0,me.heavenGift||0,me.hellGift||0];if(visualWallet){if(wallet[0]!==visualWallet[0])motion(document.querySelector('.wallet-btn'),'value-change');if(wallet[1]!==visualWallet[1])motion(document.querySelector('.gift-chip.heaven'),'value-change');if(wallet[2]!==visualWallet[2])motion(document.querySelector('.gift-chip.hell'),'value-change');}visualWallet=wallet;
+ const signature=JSON.stringify([p.phaseId,p.open,p.settled,p.deadline,p.stage,p.result,p.revisionSeats?.[app.seat],p.eligible,p.players,p.showdownCard,p.snipedSeats,p.yesCount,p.heavenOpened,p.duelWinner,p.truthBox,p.truthPrice,p.winnerSeat,m,liveSubmission,liveConn,liveSubmission?false:liveBusy,subReady]);if(signature!==lastArenaSignature){lastArenaSignature=signature;const newPhase=subReady&&visualPhase!==p.phaseId;const newlySubmitted=!!liveSubmission&&(!visualSubmitted||newPhase);const resultKey=JSON.stringify([p.stage,p.settled,p.result,p.winnerSeat,p.heavenOpened,p.duelWinner]);const newResult=visualResult!==resultKey;if(subReady)visualPhase=p.phaseId;visualSubmitted=!!liveSubmission;visualResult=resultKey;liveArena();const arena=$('tab-arena');arena.classList.remove('stage-enter','submission-enter','result-enter');if(newPhase)motion(arena,'stage-enter');if(newlySubmitted)motion(arena,'submission-enter');if(newResult)motion(arena,'result-enter');}
 }
 let draftPhase='',draftChoice='A',draftCard=0,draftPrice='',draftBid='0';
-function liveArena(){const p=livePublic,m=liveLedger,s=app.seat,stage=p.stage,eligible=arr(p.eligible).includes(s),submitted=liveSubmission,can=subReady&&eligible&&p.open&&liveConn&&!liveBusy&&!submitted&&(!p.deadline||Date.now()<p.deadline);const box=$('tab-arena');if(draftPhase!==p.phaseId){draftPhase=p.phaseId;draftChoice='A';draftCard=0;draftPrice='';draftBid='0';}else{if($('livePrice'))draftPrice=$('livePrice').value;if($('liveBid'))draftBid=$('liveBid').value;}let body='';const wait=t=>`<div class="callout">${esc(t)}</div>`;const btn=(id,t)=>`<button class="btn-gold w-full" id="${id}">${t}</button>`;const who=n=>`P${pad(n)} ${esc(p.players[n]?.name||'')}`;const targets=ns=>`<div class="target-list">${ns.map(n=>`<button class="target-item legal" data-live-target="${n}"><div class="target-left"><div class="target-avatar">${avatarSvg(n)}</div>${who(n)}</div></button>`).join('')}</div>`;
+function liveArena(){const p=livePublic,m=liveLedger,s=app.seat,stage=p.stage,eligible=arr(p.eligible).includes(s),submitted=liveSubmission,can=subReady&&eligible&&p.open&&liveConn&&!liveBusy&&!submitted&&(!p.deadline||Date.now()<p.deadline);const box=$('tab-arena');if(draftPhase!==p.phaseId){draftPhase=p.phaseId;draftChoice='A';draftCard=0;draftPrice='';draftBid='0';}else{if($('livePrice'))draftPrice=$('livePrice').value;if($('liveBid'))draftBid=$('liveBid').value;}let body='';const wait=t=>`<div class="callout result-motion">${esc(t)}</div>`;const btn=(id,t)=>`<button class="btn-gold w-full" id="${id}">${t}</button>`;const who=n=>`P${pad(n)} ${esc(p.players[n]?.name||'')}`;const targets=ns=>`<div class="target-list">${ns.map(n=>`<button class="target-item legal" data-live-target="${n}"><div class="target-left"><div class="target-avatar">${avatarSvg(n)}</div>${who(n)}</div></button>`).join('')}</div>`;
  if(stage==='final_snipe'&&p.settled&&p.result)body=wait(p.result.draw?'等待公開抽籤':p.result.accepted?'已接受命運':p.result.success?'狙擊成功！':'狙擊失敗'+(p.result.targetCard?' · 對方決戰牌 '+p.result.targetCard:''));
  else if(stage==='heaven_reveal')body=`<h3>盲盒 ${esc(p.truthBox||'—')} · NT$ ${Number(p.truthPrice||0).toLocaleString()}</h3>${wait(p.winnerSeat?'得標 '+who(p.winnerSeat):'本輪未指定得標者')}`;
  else if(stage==='hell_duel')body=`<h3>撲克牌決鬥</h3>${wait('等待決鬥結果')}${p.duelWinner?wait('勝出：'+who(p.duelWinner)):''}`;
@@ -1572,7 +1595,7 @@ function liveArena(){const p=livePublic,m=liveLedger,s=app.seat,stage=p.stage,el
  else if(stage==='final_vote')body=`<h3>匿名提示投票</h3>${wait('無禮者決戰牌 '+p.showdownCard+'；你的決戰牌 '+card(m))}<div class="vote-grid"><button class="vote-card-btn yes" id="liveYes" ${card(m)<p.showdownCard?'':'disabled'}>YES</button><button class="vote-card-btn no" id="liveNo" ${card(m)>=p.showdownCard?'':'disabled'}>NO</button></div>`;
  else if(stage==='final_snipe')body=`<h3>選擇狙擊對象</h3>${wait('決戰牌 '+p.showdownCard+' · YES '+(p.yesCount||0)+' 票 · '+(arr(p.snipedSeats).length?'追加 5 幣':'首次免費'))}${(!arr(p.snipedSeats).length||m.tokens>=5)?targets(legalSnipe(p)):wait('代幣不足')}${p.lastGiftOwner!==s?btn('liveAccept','接受命運・停止狙擊'):arr(p.snipedSeats).length?btn('liveAccept','停止追加・公開抽籤'):wait('最後一份是自己的壞禮，不可直接收下')}`;
  box.innerHTML=`${!liveConn?'<div class="callout danger">連線中斷，暫停提交</div>':''}${p.deadline?'<div class="timer-bar"><span>剩餘時間</span><strong class="timer-digits" id="liveClock"></strong></div>':''}<div class="card-panel highlight"><span class="eyebrow">ROUND ${pad(p.round)}</span><h3>${STAGES[stage]}</h3><div class="divider"></div>${p.revisionSeats?.[s]&&!submitted&&can?'<div class="callout success">主持人已開放重新作答，請再次送出。</div>':''}${body}</div>`;
- let choice=draftChoice,picked=draftCard;if($('livePrice'))$('livePrice').value=draftPrice;if($('liveBid'))$('liveBid').value=draftBid;box.querySelectorAll('[data-live-box]').forEach(b=>{b.classList.toggle('selected',b.dataset.liveBox===choice);b.onclick=()=>{choice=b.dataset.liveBox;draftChoice=choice;box.querySelectorAll('[data-live-box]').forEach(x=>x.classList.toggle('selected',x===b));};});box.querySelectorAll('[data-live-card]').forEach(b=>{b.classList.toggle('selected',+b.dataset.liveCard===picked);b.onclick=()=>{picked=+b.dataset.liveCard;draftCard=picked;box.querySelectorAll('[data-live-card]').forEach(x=>x.classList.toggle('selected',x===b));};});
+ let choice=draftChoice,picked=draftCard;if($('livePrice'))$('livePrice').value=draftPrice;if($('liveBid'))$('liveBid').value=draftBid;box.querySelectorAll('[data-live-box]').forEach(b=>{b.classList.toggle('selected',b.dataset.liveBox===choice);b.onclick=()=>{choice=b.dataset.liveBox;draftChoice=choice;motion(b,'tap-motion');box.querySelectorAll('[data-live-box]').forEach(x=>x.classList.toggle('selected',x===b));};});box.querySelectorAll('[data-live-card]').forEach(b=>{b.classList.toggle('selected',+b.dataset.liveCard===picked);b.onclick=()=>{picked=+b.dataset.liveCard;draftCard=picked;motion(b,'tap-motion');box.querySelectorAll('[data-live-card]').forEach(x=>x.classList.toggle('selected',x===b));};});
  if($('liveReady'))$('liveReady').onclick=()=>liveSubmit({ready:true});
  if($('liveSend'))$('liveSend').onclick=()=>{let v;if(stage==='prep'||stage==='heaven_bet'){const price=+$('livePrice').value;if(!Number.isInteger(price)||price<1||price>10000000)return showToast('請輸入有效整數價格');v={box:choice,price};}else if(stage==='hell_play'){if(!picked)return showToast('請先選牌');v={card:picked};}else{const bid=+$('liveBid').value;if(!Number.isInteger(bid)||bid<0||bid>m.tokens)return showToast('請確認暗標金額');v={bid};}askConfirm('鎖定提交','送出後鎖定，只有主持人可在公開結算前開放重新作答。',()=>{if(livePublic?.phaseId===p.phaseId)liveSubmit(v);});};
  box.querySelectorAll('[data-live-target]').forEach(b=>b.onclick=()=>askConfirm('確認目標','選擇 '+who(+b.dataset.liveTarget)+'？',()=>{if(livePublic?.phaseId===p.phaseId)liveSubmit({target:+b.dataset.liveTarget});}));if($('liveYes'))$('liveYes').onclick=()=>liveSubmit({vote:'YES'});if($('liveNo'))$('liveNo').onclick=()=>liveSubmit({vote:'NO'});if($('liveAccept'))$('liveAccept').onclick=()=>askConfirm('接受命運','確定停止狙擊？',()=>{if(livePublic?.phaseId===p.phaseId)liveSubmit({accept:true});});
