@@ -32,8 +32,16 @@ header h1{font:700 16px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.04e
 #hostIdentity{font-size:12px;line-height:1.2;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#d7d1c3;flex:1}#hostIdentity:empty{display:none}
 header #conn{font-size:11px;line-height:1.2;white-space:nowrap;flex:none;color:#b0c6b6;margin-left:auto}
 #backEntry{min-height:30px;font-size:11px;padding:3px 6px;flex:none}
-#switcher{position:sticky;top:var(--host-top);height:var(--host-tabs);z-index:5;padding:0 10px;gap:8px;align-items:stretch;background:#121916;border-bottom:1px solid #bca16c44}
-#switcher button{min-height:44px;height:44px;border-radius:0;padding:5px 4px;font-size:14px;white-space:nowrap}
+/* R8.9.1 — single continuous navigation underline; no overlapping borders. */
+#switcher{position:sticky;top:var(--host-top);height:var(--host-tabs);z-index:5;padding:0;gap:0;align-items:stretch;background:#121916;border:0}
+#switcher button{position:relative;flex:1 1 0;min-width:0;min-height:44px;height:44px;border:0;border-radius:0;padding:5px 4px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:none}
+#switcher button.active{border:0;background:#243e32;color:#e8cc90}
+#switcher button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#bca16c55;pointer-events:none}
+#switcher button.active::after{height:2px;background:#bca16c}
+#switcher button:focus-visible{outline-offset:-4px}
+#myPane{border:0;padding:0;margin:0}
+#myFrame{border:0;outline:0;margin:0}
+
 #myFrame{height:calc(100dvh - var(--host-top) - var(--host-tabs));min-height:0}
 main#hostMain{padding:8px 10px 22px}body:has(#gameControls:not([hidden])) #hostMain{padding-bottom:calc(var(--host-dock) + env(safe-area-inset-bottom,0px) + 22px)}
 .panel{padding:11px 12px;margin-bottom:7px;border-radius:9px}.phasecard{padding:12px 13px}.phasecard>.label{font-size:10px;letter-spacing:.09em;margin:0 0 2px}.phasecard h2{font-size:20px;line-height:1.3;margin:3px 0 5px}
@@ -1773,7 +1781,7 @@ function liveArena(){const p=livePublic,m=liveLedger,s=app.seat,stage=p.stage,el
 }
 setInterval(()=>{if(app.mode==='live'&&livePublic&&$('liveClock')){const n=livePublic.deadline?Math.max(0,Math.ceil((livePublic.deadline-Date.now())/1000)):null;$('liveClock').textContent=n===null?'主持人控制':`${Math.floor(n/60)}:${pad(n%60)}`;if(n===0&&$('liveSend'))$('liveSend').disabled=true;}},500);
 const query=new URLSearchParams(location.search);const roomFromLink=query.get('room');try{const last=JSON.parse(localStorage.getItem('TGP_LAST_ENTRY_V2')||'{}');$('playerNameInput').value=last.name||'';$('roomCodeInput').value=last.room||'';}catch(e){}if(roomFromLink&&/^\d{4,6}$/.test(roomFromLink))$('roomCodeInput').value=roomFromLink;$('hostLink').onclick=e=>{e.preventDefault();const u=new URL(location.href);u.searchParams.set('host','1');const r=$('roomCodeInput').value.trim();if(/^\d{4,6}$/.test(r))u.searchParams.set('room',r);location.href=u.href;};
-if(query.get('embedded')==='1'){$('hostLink').parentElement.hidden=true;const shell=document.querySelector('.app-shell');shell.style.minHeight='100%';}
+if(query.get('embedded')==='1'||hostPlayer){$('hostLink').parentElement.hidden=true;const shell=document.querySelector('.app-shell');shell.style.minHeight='100%';shell.style.borderInline='0';shell.style.boxShadow='none';}
 
 if(hostPlayer){startHostPlayer();}else if(query.get('embedded')==='1'){ $('joinForm').hidden=true;$('hostPlayerStatus').hidden=false;$('hostPlayerStatus').textContent='請由主持任務進入我的角色。';}else try{const active=JSON.parse(localStorage.getItem('TGP_ACTIVE_PLAYER_R5')||'null');if(active&&(!roomFromLink||roomFromLink===active.room)){ $('playerNameInput').value=active.name;$('roomCodeInput').value=active.room;liveJoin(active); }}catch{}
 
