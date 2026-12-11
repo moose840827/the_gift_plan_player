@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#121916"><title>THE GIFT PLAN｜R8</title>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#121916"><title>THE GIFT PLAN｜遊戲入口</title>
 <link rel="icon" type="image/svg+xml" href="favicons/02_player/favicon-player.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="favicons/02_player/favicon-player-32.png" />
 <link rel="shortcut icon" href="favicons/02_player/favicon-player.ico" />
@@ -41,7 +41,7 @@ body{max-width:460px} header{position:sticky;top:0;padding:12px 16px;min-height:
  </button>
 </nav>
 <div hidden="" id="myPane">
- <iframe id="myFrame" title="我的玩家終端">
+ <iframe id="myFrame" title="我的玩家畫面">
  </iframe>
 </div>
 <main id="hostMain">
@@ -73,7 +73,7 @@ body{max-width:460px} header{position:sticky;top:0;padding:12px 16px;min-height:
   </div>
   <div class="buttons">
    <button class="primary" id="loginBtn">
-    登入控制台
+    登入主持任務
    </button>
   </div>
  </section>
@@ -111,7 +111,7 @@ body{max-width:460px} header{position:sticky;top:0;padding:12px 16px;min-height:
     ROOM
     <span id="roomLabel">
     </span>
-    · R8
+
    </div>
    <h2 id="current">
    </h2>
@@ -128,7 +128,7 @@ body{max-width:460px} header{position:sticky;top:0;padding:12px 16px;min-height:
    </div>
    <p class="muted">
     主持人已自動計入 11 人名單，不需另外報到。</p>
-   <button id="hostEnroll" class="wide" hidden>補登主持人（舊房間）</button>
+   <button id="hostEnroll" class="wide" hidden>補辦主持人報到</button>
    <div id="regRows">
    </div>
    <button class="primary wide" id="assign">
@@ -246,7 +246,7 @@ body{max-width:460px} header{position:sticky;top:0;padding:12px 16px;min-height:
      </label>
      <div class="buttons">
       <button id="loadEdit">
-       讀取目前數值
+       查看目前紀錄
       </button>
       <button class="danger" id="saveEdit">
        確認修正
@@ -1152,7 +1152,7 @@ body{max-width:460px} header{position:sticky;top:0;padding:12px 16px;min-height:
  <section class="login-view" id="loginView">
   <div class="login-brand">
    <span class="eyebrow">
-    RULEBOOK V8.0 · LIVE GAME · R8
+    THE GIFT PLAN · LIVE GAME
    </span>
    <h1>
     THE GIFT PLAN
@@ -1161,7 +1161,7 @@ body{max-width:460px} header{position:sticky;top:0;padding:12px 16px;min-height:
     雙面吹牛王
    </p>
   </div>
-  <p id="hostPlayerStatus" class="muted" role="status" hidden style="text-align:center"></p><button id="hostPlayerRetry" class="btn-ghost" hidden>重新載入我的角色</button>
+  <p id="hostPlayerStatus" class="muted" role="status" hidden style="text-align:center"></p><button id="hostPlayerRetry" class="btn-ghost" hidden>重新連接我的角色</button>
  <form class="card-panel" id="joinForm">
    <div class="field-row">
     <label for="playerNameInput">
@@ -1275,7 +1275,7 @@ body{max-width:460px} header{position:sticky;top:0;padding:12px 16px;min-height:
 </template>
 <script>
 const hostMode=new URLSearchParams(location.search).get("host")==="1";
-document.title="THE GIFT PLAN｜R8・"+(hostMode?"主持人":"玩家");
+document.title="THE GIFT PLAN｜"+(hostMode?"主持人":"玩家");
 document.body.append(document.getElementById(hostMode?"host-template":"player-template").content.cloneNode(true));
 </script>
 <!-- 主持人控制與結算 -->
@@ -1324,7 +1324,8 @@ const say=(s,err=false)=>{$('status').textContent=s;$('status').className=err?'e
 const ref=p=>F.d.ref(F.db,`rooms/${roomCode}${p?'/'+p:''}`);const who=s=>`P${pad(s)} ${R?.claims?.[s]?.name||R?.public?.players?.[s]?.name||NAMES[s-1]}`;const submissions=()=>R?.submissions?.[R.public.phaseId]||{};
 const select=(id,vals)=>$(id).innerHTML=vals.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');
 function options(){select('stage',Object.entries(STAGES));for(const id of ['presenter','actor','giftless','owner','winner','editSeat'])select(id,SEATS.map(n=>[n,'P'+pad(n)+' '+(R?.public?.players?.[n]?.name||'')]));}
-async function task(fn){if(busy)return;busy=true;document.body.classList.add('busy');try{await fn();}catch(e){say(e.message||String(e),true);}finally{busy=false;document.body.classList.remove('busy');if(R){render();scheduleGiftAutomation();}}}
+function publicError(e){const code=String(e?.code||'').toLowerCase(),msg=String(e?.message||e||'');if(code.includes('wrong-password')||code.includes('invalid-credential')||code.includes('user-not-found')||code.includes('invalid-email'))return '請確認登入帳號與密碼。';if(code.includes('too-many-requests'))return '登入嘗試次數過多，請稍後再試。';if(/permission.denied|permission denied/i.test(code+' '+msg))return '目前無法進行此操作，請確認房間或聯絡主持人。';if(/network|offline|unavailable|timeout|disconnected/i.test(code+' '+msg))return '連線不穩定，請確認網路後再試。';if(!code&&/[\u3400-\u9fff]/.test(msg)&&!/[Ff]irebase|\bRules\b|https?:\/\//.test(msg))return msg;return '目前無法完成操作，請稍後再試。';}
+async function task(fn){if(busy)return;busy=true;document.body.classList.add('busy');try{await fn();}catch(e){say(publicError(e),true);}finally{busy=false;document.body.classList.remove('busy');if(R){render();scheduleGiftAutomation();}}}
 let connOff=null;
 const HOST_NAMES={'moose840827@gmail.com':'Moose','isay790515@gmail.com':'Isay'};
 const hostName=user=>HOST_NAMES[String(user?.email||'').trim().toLowerCase()]||'';
@@ -1334,16 +1335,16 @@ function rememberRoom(){try{localStorage.setItem(HOST_ROOM_KEY,JSON.stringify({u
 function forgetRoom(){try{localStorage.removeItem(HOST_ROOM_KEY)}catch{}}
 function showHostReady(){ if(!hostName(F.auth.currentUser))throw Error('此帳號未列入主持人名單');$('hostIdentity').textContent=hostName(F.auth.currentUser)+' · 主持人兼玩家';$('myTab').textContent='我的角色 · '+hostName(F.auth.currentUser); $('password').value='';$('login').hidden=true;$('roomBox').hidden=!!R;$('backEntry').hidden=true; if(!connOff)connOff=F.d.onValue(F.d.ref(F.db,'.info/connected'),s=>{connected=s.val()===true;$('conn').textContent=connected?'● 已連線':'○ 重新連線中';if(R)render();}); }
 async function auth(){F=F||await sdk('host');if(!F.auth.currentUser)await F.u.signInWithEmailAndPassword(F.auth,$('email').value.trim(),$('password').value);if(F.auth.currentUser.isAnonymous||!hostName(F.auth.currentUser)){await F.u.signOut(F.auth);throw Error('請使用 Moose 或 Isay 的主持人帳號');}showHostReady();say('');await restoreHostRoom();}
-async function restoreHostRoom(){const saved=savedRoom();if(!saved||saved.uid!==F.auth.currentUser.uid||!/^\d{4,6}$/.test(saved.code))return; $('room').value=saved.code;try{await enter(false,saved.session)}catch(e){if(/不存在|另一局|舊版|另一位主持人/.test(e.message))forgetRoom();else $('retryBoot').hidden=false;say('上次房間無法恢復：'+e.message,true)}}
-let booting=false;async function bootHost(){if(booting)return;booting=true;$('login').hidden=true;$('status').textContent='正在恢復主持人登入…';try{F=F||await sdk('host');if(F.auth.currentUser&&!F.auth.currentUser.isAnonymous&&hostName(F.auth.currentUser)){showHostReady();$('retryBoot').hidden=true;say('');await restoreHostRoom();}else{if(F.auth.currentUser)await F.u.signOut(F.auth);$('login').hidden=false;say('');}}catch(e){$('login').hidden=!!savedRoom();say('連線初始化失敗。恢復網路後按重新連線即可，不必重新輸入密碼。',true);$('retryBoot').hidden=false;}finally{booting=false;}}
+async function restoreHostRoom(){const saved=savedRoom();if(!saved||saved.uid!==F.auth.currentUser.uid||!/^\d{4,6}$/.test(saved.code))return; $('room').value=saved.code;try{await enter(false,saved.session)}catch(e){if(/不存在|另一局|無法繼續使用|另一位主持人/.test(e.message))forgetRoom();else $('retryBoot').hidden=false;say('無法回到上次的房間：'+publicError(e),true)}}
+let booting=false;async function bootHost(){if(booting)return;booting=true;$('login').hidden=true;$('status').textContent='正在恢復主持人登入…';try{F=F||await sdk('host');if(F.auth.currentUser&&!F.auth.currentUser.isAnonymous&&hostName(F.auth.currentUser)){showHostReady();$('retryBoot').hidden=true;say('');await restoreHostRoom();}else{if(F.auth.currentUser)await F.u.signOut(F.auth);$('login').hidden=false;say('');}}catch(e){$('login').hidden=!!savedRoom();say('目前無法連線。請確認網路後重新連線，不必重新輸入密碼。',true);$('retryBoot').hidden=false;}finally{booting=false;}}
 
 const identity=r=>r?.public?.sessionId||String(r?.createdAt??'legacy');
 function detachRoom(){routeStamp='';autoAttempt='';clearTimeout(autoTimer);forgetRoom();off?.();off=null;R=null;roomCode='';activeSession='';lastNames='';$('control').hidden=true;$('roomBox').hidden=false;$('switcher').hidden=true;$('myPane').hidden=true;$('hostMain').hidden=false;$('myFrame').removeAttribute('srcdoc');$('myFrame').removeAttribute('src');$('roomTools').open=false;$('revisionPanel').open=false;$('donePanel').open=false;$('verifyPanel').open=false;}
 function roomInput(){const code=$('room').value.trim();if(!/^\d{4,6}$/.test(code))throw Error('房間代碼須為 4–6 位數');return code;}
 async function enter(create,expectedRestore){if(!F?.auth.currentUser)throw Error('請先登入');const code=roomInput(),target=F.d.ref(F.db,'rooms/'+code);let data;
  if(create){const user=F.auth.currentUser,name=hostName(user);if(!name)throw Error('主持人帳號不符');const candidate=initialRoom(user.uid);candidate.registrations={[user.uid]:{name,sessionId:candidate.public.sessionId}};const result=await F.d.runTransaction(target,r=>r===null?candidate:undefined,{applyLocally:false});if(!result.committed)throw Error('此房號仍在使用中。請開啟既有房間，或確認結束後釋放房號。');data=result.snapshot.val();}
- else{const snap=await F.d.get(target);if(!snap.exists())throw Error('房間不存在或無權限');data=snap.val();if(data.hostUid!==F.auth.currentUser.uid)throw Error('這是另一位主持人開立的房間。若已授權房號管理權限，可回房間管理釋放。');if(data.public?.version!==2||!data.ledger||!data.public?.sessionId)throw Error('此房間是舊版，可先結束並釋放房號，再建立新房間');if(expectedRestore&&identity(data)!==expectedRestore)throw Error('房號已用於另一局');}
- detachRoom();roomCode=code;activeSession=identity(data);R=data;rememberRoom();$('initialized').value='';$('control').hidden=false;$('roomBox').hidden=true;$('switcher').hidden=false;$('hostTab').classList.add('active');$('myTab').classList.remove('active');$('roomLabel').textContent=roomCode;const url=new URL(location.href);url.searchParams.delete('host');url.searchParams.set('room',roomCode);$('playerLink').value=url.href;render();const expected=activeSession;off=F.d.onValue(target,s=>{const r=s.val();if(!r||identity(r)!==expected){detachRoom();say('本局已結束，房號可重新使用');return;}R=r;render();},e=>{say('房間同步中斷：'+e.message+'；請檢查連線或房間權限。',true);});say('');if(!R.registrations?.[F.auth.currentUser.uid]&&R.public.lobbyOpen)await ensureHostRegistration();else if(!R.registrations?.[F.auth.currentUser.uid])say('此局已用舊版匿名身分完成抽籤；請先結束舊局再建立新局，避免改動已分配的角色。',true); }
+ else{const snap=await F.d.get(target);if(!snap.exists())throw Error('房間不存在或無權限');data=snap.val();if(data.hostUid!==F.auth.currentUser.uid)throw Error('這是另一位主持人開立的房間。若已授權房號管理權限，可回房間管理釋放。');if(data.public?.version!==2||!data.ledger||!data.public?.sessionId)throw Error('此房間無法繼續使用，請先結束房間，再建立新局');if(expectedRestore&&identity(data)!==expectedRestore)throw Error('房號已用於另一局');}
+ detachRoom();roomCode=code;activeSession=identity(data);R=data;rememberRoom();$('initialized').value='';$('control').hidden=false;$('roomBox').hidden=true;$('switcher').hidden=false;$('hostTab').classList.add('active');$('myTab').classList.remove('active');$('roomLabel').textContent=roomCode;const url=new URL(location.href);url.searchParams.delete('host');url.searchParams.set('room',roomCode);$('playerLink').value=url.href;render();const expected=activeSession;off=F.d.onValue(target,s=>{const r=s.val();if(!r||identity(r)!==expected){detachRoom();say('本局已結束，房號可重新使用');return;}R=r;render();},e=>{say('房間連線中斷。請確認網路後再試。',true);});say('');if(!R.registrations?.[F.auth.currentUser.uid]&&R.public.lobbyOpen)await ensureHostRegistration();else if(!R.registrations?.[F.auth.currentUser.uid])say('此局已完成角色抽籤，主持人尚未以目前身分報到。請結束本局並建立新局，以保留抽籤公平性。',true); }
 // Older waiting rooms can adopt the authenticated host after the old entry is removed.
 async function ensureHostRegistration(){const user=F.auth.currentUser,name=hostName(user),expected=activeSession;if(!name||!R?.public?.lobbyOpen||R.hostUid!==user.uid)return;const res=await F.d.runTransaction(ref(''),r=>{if(!r||identity(r)!==expected||!r.public.lobbyOpen||r.hostUid!==user.uid)return;const regs=r.registrations||{};if(regs[user.uid])return r;if(Object.keys(regs).length>=11||Object.values(regs).some(v=>String(v.name).trim().toLowerCase()===name.toLowerCase()))return;regs[user.uid]={name,sessionId:r.public.sessionId};r.registrations=regs;return r;},{applyLocally:false});if(!res.committed)say('尚未能自動報到：請移除舊的同名報到或空出一個名額，再按補登主持人。',true);else{R=res.snapshot.val();render();say('');}}
 window.tgpHostPlayerContext=(caller)=>{if(caller!==$('myFrame').contentWindow||!F?.auth.currentUser||!R||R.hostUid!==F.auth.currentUser.uid||!hostName(F.auth.currentUser))return null;return {F,room:roomCode,session:activeSession,name:hostName(F.auth.currentUser),uid:F.auth.currentUser.uid,registered:!!R.registrations?.[F.auth.currentUser.uid]};};
@@ -1351,7 +1352,7 @@ async function releaseRoom(code,expectedSession){
   const user=F?.auth.currentUser;if(!user)throw Error('主持人驗證已失效，請重新登入一次');
   if(!connected)throw Error('目前尚未連線，未刪除任何房間');
   const target=F.d.ref(F.db,'rooms/'+code);
-  let snap;try{snap=await F.d.get(target)}catch(e){throw Error('無法讀取房間：可能是其他主持人建立或舊版資料。請由原房主釋放，或由 Firebase 管理員設定房號管理白名單。')}
+  let snap;try{snap=await F.d.get(target)}catch(e){throw Error('無法存取此房間。請由原主持人或具有房間管理權限的主持人結束本局。')}
   if(!snap.exists()){if(roomCode===code)detachRoom();say('房號 '+code+' 已可使用');return;}
   const old=snap.val(),expected=identity(old);
   if(expectedSession&&expectedSession!==expected)throw Error('房號已被另一局使用，未刪除');
@@ -1400,9 +1401,9 @@ async function settle(){if(R?.public?.lobbyOpen)throw Error('請先分配角色'
  if(stage==='final_vote'){let count=0;for(const s of eligible){const v=card(L[s])<p.showdownCard?'YES':'NO';if(subs[s].vote!==v)throw Error('投票與決戰牌不符 P'+s);if(v==='YES')count++;}p.yesCount=count;result={yesCount:count};}
  if(stage==='final_snipe'){const s=p.giftlessSeat,v=subs[s];if(v.accept){p.directAccept=!arr(p.snipedSeats).length&&p.lastGiftOwner!==s;if(p.lastGiftOwner===s){if(!arr(p.snipedSeats).length&&p.yesCount>0)throw Error('必須先免費狙擊一次');p.needsDraw=true;result={draw:true};}else{p.acceptedFate=true;p.players[s].hellGift=p.lastGiftOwner;result={accepted:true};}p.notice='接受命運，等待公開驗證';}else{const t=v.target;if(!legalSnipe(p).includes(t))throw Error('狙擊對象不合法');if(![1,2].includes(remain(L[t]).length))throw Error('目標決戰牌數量不正確');const cost=arr(p.snipedSeats).length?5:0;if(L[s].tokens<cost)throw Error('代幣不足');L[s].tokens-=cost;const tc=card(L[t]);p.snipedSeats=[...arr(p.snipedSeats),t];p.revealedSnipes={...(p.revealedSnipes||{}),[t]:tc};const won=p.showdownCard>tc;if(won){p.snipeSuccessSeat=t;p.players[s].hellGift=p.players[t].hellGift;p.players[t].hellGift=p.lastGiftOwner;}result={target:t,targetCard:tc,success:won,cost};p.snipeLog=[...arr(p.snipeLog),result];p.notice=`狙擊${won?'成功，立即停止':'失敗，可在規則允許時追加'}：${p.showdownCard} vs ${tc}`;}}
  p.settled=true;p.open=false;p.result=result;syncNames(p);updates.public=p;updates.ledger=L;await guardedPatch(updates,r=>!r.public.open&&!r.public.settled&&arr(r.public.eligible).every(s=>JSON.stringify(r.submissions?.[p.phaseId]?.[s])===JSON.stringify(subs[s])&&!!subs[s]));say('已結算：'+STAGES[stage]);}
-async function editLedger(){if(R.public.open)throw Error('請先停止收單再修正');const s=+$('editSeat').value,t=+$('editTokens').value,h=+$('editHeaven').value,x=+$('editHell').value,used=$('editUsed').value.split(/[,，\s]+/).filter(Boolean).map(Number);if(!Number.isInteger(t)||t<0||t>176||![0,...SEATS].includes(h)||![0,...SEATS].includes(x)||new Set(used).size!==used.length||used.some(n=>!SEATS.includes(n)))throw Error('請核對數值');if(!confirm('手動覆寫 P'+pad(s)+' 的代幣、禮物、用牌？'))return;await guardedPatch({[`ledger/${s}`]:{tokens:t,usedCards:used},[`public/players/${s}/heavenGift`]:h,[`public/players/${s}/hellGift`]:x});say('個人帳已更新');}
+async function editLedger(){if(R.public.open)throw Error('請先停止收單再修正');const s=+$('editSeat').value,t=+$('editTokens').value,h=+$('editHeaven').value,x=+$('editHell').value,used=$('editUsed').value.split(/[,，\s]+/).filter(Boolean).map(Number);if(!Number.isInteger(t)||t<0||t>176||![0,...SEATS].includes(h)||![0,...SEATS].includes(x)||new Set(used).size!==used.length||used.some(n=>!SEATS.includes(n)))throw Error('請核對數值');if(!confirm('確認調整 P'+pad(s)+' 的代幣、禮物、用牌？'))return;await guardedPatch({[`ledger/${s}`]:{tokens:t,usedCards:used},[`public/players/${s}/heavenGift`]:h,[`public/players/${s}/hellGift`]:x});say('個人帳已更新');}
 function fillEdit(){if(!R)return;const s=+$('editSeat').value,l=R.ledger[s],p=R.public.players[s];$('editTokens').value=l.tokens||0;$('editHeaven').value=p.heavenGift||0;$('editHell').value=p.hellGift||0;$('editUsed').value=arr(l.usedCards).join(',');}
-options();$('hostEnroll').onclick=()=>task(ensureHostRegistration);$('loginBtn').onclick=()=>task(auth);$('create').onclick=()=>task(()=>enter(true));$('join').onclick=()=>task(()=>enter(false));$('release').onclick=()=>task(()=>releaseRoom(roomInput()));$('releaseCurrent').onclick=()=>task(()=>releaseRoom(roomCode,activeSession));$('publish').onclick=()=>task(publish);$('close').onclick=()=>task(closeStage);$('settle').onclick=()=>task(settle);$('reopen').onclick=()=>task(async()=>{if(R.public.settled)throw Error('已結算，不可重開');if(!arr(R.public.eligible).length)throw Error('本階段無玩家操作');await guardedPatch({'public/open':true,'public/deadline':0});say('已重新開放原提交窗口');});$('editSeat').onchange=fillEdit;$('loadEdit').onclick=fillEdit;$('saveEdit').onclick=()=>task(editLedger);$('grant').onclick=()=>task(async()=>{if(R.hellGrant)throw Error('本局已發放地獄戰補助');if(!confirm('全員各發放 6 枚代幣？'))return;const u={hellGrant:true};for(const s of SEATS)u[`ledger/${s}/tokens`]=(R.ledger[s].tokens||0)+6;await guardedPatch(u);say('已發放 66 枚代幣');});$('unbox').onclick=()=>task(async()=>{if(R.public.stage!=='complete')throw Error('先推播公開驗證');if(confirm('確認全員已完成公開驗證？'))await guardedPatch({'public/heavenOpened':true,'public/notice':'全員同步開箱！'});});$('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText($('playerLink').value);say('玩家網址已複製');}catch(e){$('playerLink').select();say('請手動複製網址');}};$('useOrder').onclick=()=>{$('order').value=arr(R.public.order).join(',');};$('nextPass').onclick=()=>{const r=R.public.result||{};if(r.nextActor){$('actor').value=r.nextActor;$('passing').value=r.nextGift;}};
+options();$('hostEnroll').onclick=()=>task(ensureHostRegistration);$('loginBtn').onclick=()=>task(auth);$('create').onclick=()=>task(()=>enter(true));$('join').onclick=()=>task(()=>enter(false));$('release').onclick=()=>task(()=>releaseRoom(roomInput()));$('releaseCurrent').onclick=()=>task(()=>releaseRoom(roomCode,activeSession));$('publish').onclick=()=>task(publish);$('close').onclick=()=>task(closeStage);$('settle').onclick=()=>task(settle);$('reopen').onclick=()=>task(async()=>{if(R.public.settled)throw Error('已結算，不可重開');if(!arr(R.public.eligible).length)throw Error('本階段無玩家操作');await guardedPatch({'public/open':true,'public/deadline':0});say('已重新開放原提交窗口');});$('editSeat').onchange=fillEdit;$('loadEdit').onclick=fillEdit;$('saveEdit').onclick=()=>task(editLedger);$('grant').onclick=()=>task(async()=>{if(R.hellGrant)throw Error('本局已發放地獄戰補助');if(!confirm('全員各發放 6 枚代幣？'))return;const u={hellGrant:true};for(const s of SEATS)u[`ledger/${s}/tokens`]=(R.ledger[s].tokens||0)+6;await guardedPatch(u);say('已發放 66 枚代幣');});$('unbox').onclick=()=>task(async()=>{if(R.public.stage!=='complete')throw Error('請先進入公開驗證階段');if(confirm('確認全員已完成公開驗證？'))await guardedPatch({'public/heavenOpened':true,'public/notice':'全員同步開箱！'});});$('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText($('playerLink').value);say('玩家網址已複製');}catch(e){$('playerLink').select();say('請手動複製網址');}};$('useOrder').onclick=()=>{$('order').value=arr(R.public.order).join(',');};$('nextPass').onclick=()=>{const r=R.public.result||{};if(r.nextActor){$('actor').value=r.nextActor;$('passing').value=r.nextGift;}};
 $('signout').onclick=()=>task(async()=>{off?.();forgetRoom();await F.u.signOut(F.auth);location.reload();});
 
 $('assign').onclick=()=>task(async()=>{if(!R?.public?.lobbyOpen)throw Error('角色已分配');if(Object.keys(R.registrations||{}).length!==11)throw Error('請確認正好 11 人報到');if(!confirm('隨機分配 P01–P11 並鎖定名單？'))return;const expected=activeSession;const seeds=crypto.getRandomValues(new Uint32Array(11)),nextPhase=key();const result=await F.d.runTransaction(ref(''),r=>{if(!r||identity(r)!==expected||!r.public.lobbyOpen)return;const regs=Object.entries(r.registrations||{});if(!r.registrations?.[F.auth.currentUser.uid]||regs.length!==11||new Set(regs.map(([,v])=>v.name.trim().toLowerCase())).size!==11)return;const shuffled=regs.slice();for(let i=10;i>0;i--){const j=seeds[i]%(i+1);[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}r.claims={};r.assignments={};shuffled.forEach(([uid,v],i)=>{const seat=i+1;r.claims[seat]={uid,name:v.name};r.assignments[uid]=seat;r.public.players[seat].name=v.name;});Object.assign(r.public,{lobbyOpen:false,stage:'prep',phaseId:nextPhase,round:1,presenterSeat:1,eligible:SEATS,allowed:Object.fromEntries(SEATS.map(s=>[s,true])),open:true,settled:false,deadline:0,notice:'請所有玩家完成秘密答案封存'});return r;},{applyLocally:false});if(!result.committed)throw Error('報到名單變動或有重複姓名，請核對並重試');say('角色已隨機分配，賽前封存已開始');});
@@ -1462,7 +1463,7 @@ async function freshRoom(){const r=(await F.d.get(ref(''))).val();if(!r||identit
 async function revise(seats){const p=R.public;if(p.settled||!EDITABLE.has(p.stage))throw Error('本階段不允許修改');const phase=p.phaseId;if(!confirm('開放 '+seats.length+' 位已提交玩家重新作答？原提交將取消，必須重新送出。'))return;const expected=activeSession;const res=await F.d.runTransaction(ref(''),r=>{if(!r||identity(r)!==expected||r.public.phaseId!==phase||r.public.settled||!EDITABLE.has(r.public.stage))return;const sub=r.submissions?.[phase]||{};if(seats.some(s=>!arr(r.public.eligible).includes(s)||!sub[s]))return;r.public.revisionSeats??={};for(const s of seats){delete sub[s];r.public.revisionSeats[s]=true;}r.public.open=true;r.public.deadline=0;r.public.revision=(r.public.revision||0)+1;return r;},{applyLocally:false});if(!res.committed)throw Error('提交狀態已改變，請重試');say('已開放重新作答，等待再次提交');}
 async function openStage(stage,round=R.public.round,presenter=R.public.presenterSeat){$('stage').value=stage;$('round').value=round;$('presenter').value=presenter;$('notice').value='';$('seconds').value=0;await publish();}
 async function changePublic(patch){await guardedPatch(patch,r=>r.public.settled||!arr(r.public.eligible).length);await freshRoom();}
-async function runAction(){if(!connected)throw Error('等待重新連線');const expectedPhase=$('primaryAction').dataset.phase,expectedKind=$('primaryAction').dataset.kind,v=$('decision').value;await freshRoom();const p=R.public,missing=arr(p.eligible).filter(s=>!submissions()[s]),a=plan(p,missing),n=+v;if(p.phaseId!==expectedPhase||a.kind!==expectedKind)throw Error('階段已更新，請確認新的操作');if(a.disabled||a.options.length&&!a.options.some(([k])=>String(k)===v))throw Error('請完成本階段所有必要操作');if(a.kind==='settle'){if(p.open){await closeStage();await freshRoom();const np=R.public;if(np.stage==='heaven_bet'&&heavenCandidates(R).length>1){render();say('同價差平手，請先公開猜拳。');return;}}if(a.options.length)$('winner').value=v;await settle();return;}
+async function runAction(){if(!connected)throw Error('等待重新連線');const expectedPhase=$('primaryAction').dataset.phase,expectedKind=$('primaryAction').dataset.kind,v=$('decision').value;await freshRoom();const p=R.public,missing=arr(p.eligible).filter(s=>!submissions()[s]),a=plan(p,missing),n=+v;if(p.phaseId!==expectedPhase||a.kind!==expectedKind)throw Error('遊戲已進入新的階段，請確認目前的任務');if(a.disabled||a.options.length&&!a.options.some(([k])=>String(k)===v))throw Error('請完成本階段所有必要操作');if(a.kind==='settle'){if(p.open){await closeStage();await freshRoom();const np=R.public;if(np.stage==='heaven_bet'&&heavenCandidates(R).length>1){render();say('同價差平手，請先公開猜拳。');return;}}if(a.options.length)$('winner').value=v;await settle();return;}
  if(a.kind==='firstHeaven')return openStage('heaven_bet',1,1);
  if(a.kind==='reveal')return openStage('heaven_reveal');
  if(a.kind==='legacyGift'){const o=R.heavenOutcome,w=o.winner,choices=[p.presenterSeat,...arr(o.pool)].filter((g,i,a)=>g!==w&&a.indexOf(g)===i);if(o.previous)return changePublic({['public/players/'+w+'/heavenGift']:p.presenterSeat,'public/giftChoiceDone':true});return openGiftChoice('heaven_reveal',w,choices);}
@@ -1577,14 +1578,15 @@ function resetVisual(){stopCarousel();revealPending=false;revealKey='';$('roleRe
 function showRole(seat){stopCarousel();$('waitingView').hidden=true;revealKey='TGP_ROLE_SEEN:'+app.roomCode+':'+joinedSession+':'+seat;let seen=seenRoles.has(revealKey);try{seen=seen||localStorage.getItem(revealKey)==='1';}catch{}if(seen){$('roleReveal').hidden=true;$('appView').hidden=false;return;}revealPending=true;$('appView').hidden=true;$('roleReveal').hidden=false;$('revealPortrait').innerHTML=avatarSvg(seat);$('revealSeat').textContent='P'+pad(seat);$('revealName').textContent=app.name;$('revealContinue').focus({preventScroll:true});window.scrollTo(0,0);}
 $('revealContinue').onclick=()=>{if(!revealPending||!app.loggedIn||!app.seat)return;seenRoles.add(revealKey);try{localStorage.setItem(revealKey,'1');}catch{}revealPending=false;$('roleReveal').hidden=true;$('appView').hidden=false;lastArenaSignature='';visualPhase='';livePaint();window.scrollTo(0,0);};
 
-const liveError=e=>{const msg='操作未完成：'+(e?.message||e);showToast(msg);if(!$('loginView').hidden){$('joinError').textContent=msg;$('joinError').hidden=false;}};
+function publicError(e){const code=String(e?.code||'').toLowerCase(),msg=String(e?.message||e||'');if(code.includes('wrong-password')||code.includes('invalid-credential')||code.includes('user-not-found')||code.includes('invalid-email'))return '請確認登入帳號與密碼。';if(code.includes('too-many-requests'))return '登入嘗試次數過多，請稍後再試。';if(/permission.denied|permission denied/i.test(code+' '+msg))return '目前無法進行此操作，請確認房間或聯絡主持人。';if(/network|offline|unavailable|timeout|disconnected/i.test(code+' '+msg))return '連線不穩定，請確認網路後再試。';if(!code&&/[\u3400-\u9fff]/.test(msg)&&!/[Ff]irebase|\bRules\b|https?:\/\//.test(msg))return msg;return '目前無法完成操作，請稍後再試。';}
+const liveError=e=>{const msg='操作未完成：'+publicError(e);showToast(msg);if(!$('loginView').hidden){$('joinError').textContent=msg;$('joinError').hidden=false;}};
 function liveStop(){resetVisual();liveOff.forEach(f=>f());seatOff.forEach(f=>f());liveOff=[];seatOff=[];livePublic=null;liveLedger=null;liveSubmission=null;liveConn=false;livePhase='';subReady=false;app.loggedIn=false;app.seat=0;lastArenaSignature='';}
 function returnLobby(msg){if(!hostPlayer)try{localStorage.removeItem('TGP_ACTIVE_PLAYER_R5')}catch{}liveStop();$('appView').hidden=true;$('waitingView').hidden=true;$('loginView').hidden=false;if(hostPlayer){$('joinForm').hidden=true;$('hostLink').parentElement.hidden=true;$('hostPlayerStatus').hidden=false;$('hostPlayerStatus').textContent=msg||'請返回主持任務';}else if(msg)liveError(Error(msg));}
 async function liveJoin(resume=null){
  const room=$('roomCodeInput').value.trim(), name=$('playerNameInput').value.trim();if(!/^\d{4,6}$/.test(room)||!name||name.length>16)return liveError(Error('請輸入姓名及 4–6 位數房間號碼'));
  const btn=$('enterBtn');btn.disabled=true;btn.textContent='正在報到…';$('joinError').hidden=true;
- let step=hostPlayer?'沿用主持人驗證':'Firebase 匿名驗證';try{liveStop();live=hostPlayer?hostPlayer.F:(live||await sdk('player'));if(!live.auth.currentUser){if(hostPlayer)throw Error('主持人驗證已失效，請返回主持任務');if(resume)return;await live.u.signInAnonymously(live.auth);}const {d,db,auth}=live;if(hostPlayer?(auth.currentUser.uid!==hostPlayer.uid||auth.currentUser.isAnonymous):!auth.currentUser?.isAnonymous)throw Error('玩家身分不符，請返回入口');step='讀取房間公開資料';const uid=auth.currentUser.uid,root=`rooms/${room}`,ref=p=>d.ref(db,root+'/'+p);const snap=await d.get(ref('public'));const pub=snap.val();if(!pub||pub.version!==2)throw Error('找不到新版房間，請確認房號');
- joinedSession=pub.sessionId||null;if(hostPlayer&&(room!==hostPlayer.room||joinedSession!==hostPlayer.session))throw Error('房間已更換，請返回主持任務');if(resume&&(resume.session!==joinedSession||resume.uid!==uid)){try{localStorage.removeItem('TGP_ACTIVE_PLAYER_R5')}catch{}return;}registrationRef=ref('registrations/'+uid);step='讀取個人報到資料';const old=(await d.get(registrationRef)).val();if(!old){if(hostPlayer)throw Error('主持人尚未報到，請返回主持任務');if(resume)return;if(!pub.lobbyOpen)throw Error('本局已開始，請聯絡主持人');step='寫入個人報到資料';await d.set(registrationRef,joinedSession?{name,sessionId:joinedSession}:{name});}
+ let step='身分確認';try{liveStop();live=hostPlayer?hostPlayer.F:(live||await sdk('player'));if(!live.auth.currentUser){if(hostPlayer)throw Error('主持人驗證已失效，請返回主持任務');if(resume)return;await live.u.signInAnonymously(live.auth);}const {d,db,auth}=live;if(hostPlayer?(auth.currentUser.uid!==hostPlayer.uid||auth.currentUser.isAnonymous):!auth.currentUser?.isAnonymous)throw Error('玩家身分不符，請返回入口');step='確認房間';const uid=auth.currentUser.uid,root=`rooms/${room}`,ref=p=>d.ref(db,root+'/'+p);const snap=await d.get(ref('public'));const pub=snap.val();if(!pub||pub.version!==2)throw Error('找不到可加入的房間，請確認房號或聯絡主持人');
+ joinedSession=pub.sessionId||null;if(hostPlayer&&(room!==hostPlayer.room||joinedSession!==hostPlayer.session))throw Error('房間已更換，請返回主持任務');if(resume&&(resume.session!==joinedSession||resume.uid!==uid)){try{localStorage.removeItem('TGP_ACTIVE_PLAYER_R5')}catch{}return;}registrationRef=ref('registrations/'+uid);step='確認報到';const old=(await d.get(registrationRef)).val();if(!old){if(hostPlayer)throw Error('主持人尚未報到，請返回主持任務');if(resume)return;if(!pub.lobbyOpen)throw Error('本局已開始，請聯絡主持人');step='玩家報到';await d.set(registrationRef,joinedSession?{name,sessionId:joinedSession}:{name});}
  app.roomCode=room;app.name=old?.name||name;app.loggedIn=true;if(!hostPlayer)try{localStorage.setItem('TGP_LAST_ENTRY_V2',JSON.stringify({room,name:app.name}));localStorage.setItem('TGP_ACTIVE_PLAYER_R5',JSON.stringify({room,name:app.name,session:joinedSession,uid}));}catch(e){}$('loginView').hidden=true;$('waitingView').hidden=false;$('waitingName').textContent=app.name+' · 房間 '+room;showCarousel();
  liveOff.push(d.onValue(registrationRef,s=>{if(!s.exists()||(s.val().sessionId||null)!==joinedSession)returnLobby('本局已結束或報到已取消，請重新入場');},liveError));
  liveOff.push(d.onValue(ref('public'),s=>{const current=s.val();if(!current||(current.sessionId||null)!==joinedSession)returnLobby('本局已結束，請重新入場');},liveError));
@@ -1592,7 +1594,7 @@ async function liveJoin(resume=null){
  liveOff.push(d.onValue(ref('assignments/'+uid),s=>{const seat=Number(s.val());if(!SEATS.includes(seat)||app.seat===seat)return;seatOff.forEach(f=>f());seatOff=[];app.seat=seat;liveLedger=null;livePublic=null;livePhase='';subReady=false;$('tab-arena').innerHTML='<div class="card-panel">正在載入你的角色…</div>';showRole(seat);let offSub=null;seatOff.push(()=>offSub?.());
  seatOff.push(d.onValue(ref('ledger/'+seat),s=>{liveLedger=s.val()||{tokens:0};livePaint();},liveError));
  seatOff.push(d.onValue(ref('public'),s=>{const p=s.val();if(!p||(p.sessionId||null)!==joinedSession){returnLobby('房間已關閉，請重新入場');return;}const changed=livePhase!==p.phaseId;livePublic=p;if(changed){livePhase=p.phaseId;liveSubmission=null;subReady=false;offSub?.();offSub=d.onValue(ref(`submissions/${p.phaseId}/${seat}`),v=>{liveSubmission=v.val();subReady=true;livePaint();},liveError);window.scrollTo(0,0);}livePaint();},liveError));},liveError));
- }catch(e){const denied=/permission.denied|permission denied/i.test(String(e?.code||'')+' '+String(e?.message||e));if(hostPlayer){$('hostPlayerStatus').hidden=false;$('hostPlayerStatus').textContent=step+'失敗：'+(e?.message||e)+'。請返回主持任務或重試。';$('hostPlayerRetry').hidden=false;}else liveError(Error(step+'失敗：'+(denied?'資料庫權限拒絕。請主持人確認新版 Rules 已發布，且房間尚在報到階段。':(e?.message||e))));}finally{btn.disabled=false;btn.textContent='進入遊戲 →';}}
+ }catch(e){const denied=/permission.denied|permission denied/i.test(String(e?.code||'')+' '+String(e?.message||e));if(hostPlayer){$('hostPlayerStatus').hidden=false;$('hostPlayerStatus').textContent=step+'未完成：'+publicError(e)+' 請返回主持任務或重試。';$('hostPlayerRetry').hidden=false;}else liveError(Error(step+'未完成：'+(denied?'目前無法加入房間，請確認房號並聯絡主持人。':publicError(e))));}finally{btn.disabled=false;btn.textContent='進入遊戲 →';}}
 window.addEventListener('pagehide',()=>{if(hostPlayer)liveStop();});
 function startHostPlayer(){ $('joinForm').hidden=true;$('hostLink').parentElement.hidden=true;$('leaveLobby').hidden=true;$('hostPlayerStatus').hidden=false;$('hostPlayerStatus').textContent='正在載入 '+hostPlayer.name+' 的角色…';$('hostPlayerRetry').hidden=true;$('playerNameInput').value=hostPlayer.name;$('roomCodeInput').value=hostPlayer.room;liveJoin(); }
 $('hostPlayerRetry').onclick=()=>startHostPlayer();
