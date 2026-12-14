@@ -1280,7 +1280,7 @@ html:has(#hostMain:not([hidden])){scroll-padding-bottom:calc(var(--host-dock-res
    <p class="muted" hidden="" id="joinError" role="status">
    </p>
   </form>
-  <div class="entry-foot">
+  <div id="quickTutorialEntry" class="card-panel" style="margin-top:14px;text-align:center"><span class="eyebrow">TUTORIAL · 新手教學</span><h3 style="margin:8px 0">還不熟悉規則？</h3><p class="muted">不用登入，約 8～12 分鐘體驗正式玩家畫面。</p><a class="btn-ghost w-full" href="tutorial.html" style="display:block;text-decoration:none;text-align:center;padding:12px">單人試玩 →</a></div><div class="entry-foot">
    <a href="?host=1" id="hostLink">
     我是主持人 →
    </a>
@@ -2039,7 +2039,7 @@ function liveArena(){const p=livePublic,m=liveLedger,s=app.seat,stage=p.stage,el
 }
 setInterval(()=>{if(app.mode==='live'&&livePublic&&$('liveClock')){const n=livePublic.deadline?Math.max(0,Math.ceil((livePublic.deadline-syncedNow())/1000)):null;$('liveClock').textContent=n===null?'主持人控制':`${Math.floor(n/60)}:${pad(n%60)}`;if(n===0&&$('liveSend'))$('liveSend').disabled=true;}},500);
 r9SavedButton();const query=new URLSearchParams(location.search);const roomFromLink=query.get('room');try{const last=JSON.parse(localStorage.getItem('TGP_LAST_ENTRY_V2')||'{}');$('playerNameInput').value=last.name||'';$('roomCodeInput').value=last.room||'';}catch(e){}if(roomFromLink&&/^\d{4,6}$/.test(roomFromLink))$('roomCodeInput').value=roomFromLink;$('hostLink').onclick=e=>{e.preventDefault();const u=new URL(location.href);u.searchParams.set('host','1');const r=$('roomCodeInput').value.trim();if(/^\d{4,6}$/.test(r))u.searchParams.set('room',r);location.href=u.href;};
-if(query.get('embedded')==='1'||hostPlayer){$('hostLink').parentElement.hidden=true;const shell=document.querySelector('.app-shell');shell.style.minHeight='100%';shell.style.borderInline='0';shell.style.boxShadow='none';}
+if(query.get('embedded')==='1'||hostPlayer){$('quickTutorialEntry').hidden=true;$('hostLink').parentElement.hidden=true;const shell=document.querySelector('.app-shell');shell.style.minHeight='100%';shell.style.borderInline='0';shell.style.boxShadow='none';}
 
 if(hostPlayer){startHostPlayer();}else if(query.get('embedded')==='1'){ $('joinForm').hidden=true;$('hostPlayerStatus').hidden=false;$('hostPlayerStatus').textContent='請由主持任務進入我的角色。';}else try{const active=JSON.parse(localStorage.getItem('TGP_ACTIVE_PLAYER_R5')||'null');if(active&&(!roomFromLink||roomFromLink===active.room)){ $('playerNameInput').value=active.name;$('roomCodeInput').value=active.room;liveJoin(active); }}catch{}
 
