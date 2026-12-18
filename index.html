@@ -1750,7 +1750,7 @@ function plan(p,missing){
  case 'complete':return act('finish','關閉本局房間','遊戲已完成。請在大家看完最終結果後再釋放房號。',[],'',!validGifts(p,'heavenGift')||!validGifts(p,'hellGift'));
  }
  if(['hell_play','hell_bid','hell_duel','hell_firewall'].includes(p.stage)){
-  if(p.pendingGift)return act('pass','請下一位傳禮','得標者或接禮者必須留下新禮物，傳出原本持有的舊禮物。');
+  if(p.pendingGift)return act('pass','請下一位傳禮','地獄強制換禮：得標者或接禮者必須留下新禮物，傳出原本持有的舊禮物，不能選擇保留。');
   const ss=left(p,'hellPresented');if(p.round<10)return ss.length===1?nextPresenter('hell_play',p.round+1,ss,'choose'):act('nominate','請原主人選下一位','由本輪禮物原主人在自己的手機選擇下一位開箱主。');
   const self=SEATS.filter(s=>p.players[s].hellGift===s);if(self.length===1){const s=self[0];return act('hellSwap','確認公開抽籤交換','只有一人暫時自拿，請從其他持禮者公開抽籤。',opts(SEATS.filter(t=>t!==s&&p.players[t].hellGift)),'抽籤抽中的人');}if(self.length>1)return act('hellCycle','確認順時針循環交換','兩人以上暫時自拿，依固定座位順時針循環交換。');
   const empty=SEATS.filter(s=>!p.players[s].hellGift);if(empty.length!==1||ss.length!==1||new Set(SEATS.map(s=>p.players[s].hellGift).filter(Boolean)).size!==10)return act('wait','請確認壞禮分配','前十輪應有 10 人持禮、1 人無禮、1 份未開箱。',[],'',true);
